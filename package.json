@@ -5,6 +5,17 @@
   "type": "module",
   "scripts": {
     "cli": "node --experimental-transform-types src/cli.ts",
-    "test": "node --experimental-transform-types tests/smoke.test.ts"
+    "test": "node --experimental-transform-types tests/smoke.test.ts && node --experimental-transform-types tests/extensions.test.ts"
+  },
+  "dependencies": {
+    "saxes": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.146.0",
+    "@vscode/test-electron": "^3.1.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
   }
 }

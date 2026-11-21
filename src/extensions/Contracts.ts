@@ -1,0 +1,45 @@
+import type { DocumentModel } from '../domain/Document.ts';
+import type { Shape, Attrs } from '../domain/Shape.ts';
+
+export interface ShapeData {
+  id: string;
+  attributes: Attrs;
+  text?: string;
+}
+
+export interface ShapeProvider {
+  readonly name: string;
+  readonly svgTag: string;
+  create(id: string, args: string[]): Shape;
+  read(data: ShapeData): Shape;
+}
+
+export interface Command {
+  readonly name: string;
+  readonly help: string;
+  execute(args: string[]): string | undefined;
+}
+
+
+export interface TreeDecorator {
+  readonly name: string;
+  decorate(shape: Shape, document: DocumentModel): string | undefined;
+}
+
+export interface AttributeHandler {
+  readonly name: string;
+  readonly fallback?: boolean;
+  handles(shape: Shape, attribute: string): boolean;
+  apply(shape: Shape, attribute: string, value: string): void;
+}
+
+export interface ExtensionRegistrar {
+  registerShape(provider: ShapeProvider): void;
+  registerCommand(command: Command): void;
+  registerTreeDecorator(decorator: TreeDecorator): void;
+  registerAttributeHandler(handler: AttributeHandler): void;
+}
+
+export interface ExtensionPlugin {
+  activate(registrar: ExtensionRegistrar): void;
+}

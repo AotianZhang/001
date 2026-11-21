@@ -1,4 +1,22 @@
-import {Shape,numberValue} from './Shape.ts';import type {ShapeType,Attrs} from './Shape.ts';import {RectShape} from './RectShape.ts';import {CircleShape} from './CircleShape.ts';import {EllipseShape} from './EllipseShape.ts';import {LineShape} from './LineShape.ts';import {TextShape} from './TextShape.ts';import {GroupShape} from './GroupShape.ts';
+import type { Shape } from './Shape.ts';
+import type { ShapeData, ShapeProvider } from '../extensions/Contracts.ts';
+import { ExtensionHost } from '../extensions/ExtensionHost.ts';
+
 export class ShapeFactory {
-  create(type:string,id:string,args:string[],styles:Attrs={}):Shape{switch(type){case 'rect':return new RectShape(id,numberValue('x',args[0]),numberValue('y',args[1]),numberValue('width',args[2]),numberValue('height',args[3]),styles);case 'circle':return new CircleShape(id,numberValue('cx',args[0]),numberValue('cy',args[1]),numberValue('r',args[2]),styles);case 'ellipse':return new EllipseShape(id,numberValue('cx',args[0]),numberValue('cy',args[1]),numberValue('rx',args[2]),numberValue('ry',args[3]),styles);case 'line':return new LineShape(id,numberValue('x1',args[0]),numberValue('y1',args[1]),numberValue('x2',args[2]),numberValue('y2',args[3]),styles);case 'text':return new TextShape(id,numberValue('x',args[0]),numberValue('y',args[1]),args[2]??'',styles);case 'g':return new GroupShape(id,styles);default:throw new Error(`unknown shape type: ${type} (is the plugin loaded?)`);}}
+  constructor(private readonly extensions: ExtensionHost) {}
+
+  create(type: string, id: string, args: string[]): Shape {
+    const provider = this.extensions.shape(type);
+    if (!provider) throw new Error(`unknown shape type: ${type} (is the plugin loaded?)`);
+    return provider.create(id, args);
+  }
+
+  read(svgTag: string, data: ShapeData): Shape | undefined {
+    const provider = this.extensions.shapeProviders().find(item => item.svgTag === svgTag);
+    return provider?.read(data);
+  }
+
+  supportsTag(svgTag: string): boolean {
+    return this.extensions.shapeProviders().some(item => item.svgTag === svgTag);
+  }
 }

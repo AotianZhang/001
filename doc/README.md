@@ -1,13 +1,31 @@
 # 架构方案
 
+## Phase 2 扩展框架（阶段一）
+
+扩展点契约位于 `src/extensions/Contracts.ts`，`ExtensionHost` 提供唯一注册表。默认启动在 `src/cli.ts` 装配 `BuiltinShapePlugin` 和 `BuiltinSupportPlugin`；命令分发、图形构造与 SVG 读回均经过注册表。插件只接触契约和公开领域对象，不需要访问 CLI 的私有状态。
+
+| 扩展点 | 接口 | 内核调用位置 | 当前默认实现 | 无实现时行为 |
+|---|---|---|---|---|
+| 图形 | `ShapeProvider` | `cli.ts` 的 `create`；`ShapeFactory.create/read` | `BuiltinShapePlugin` 注册六种图形 | 创建报 `unknown shape type`；SVG 中不支持的标签跳过 |
+| 命令 | `Command` | `cli.ts` 的 `execute` 通过注册表分发 | 默认装配注册 Phase 1 命令 | 未注册时报 `unknown command` |
+| 树行标签 | `TreeDecorator` | `cli.ts` 的 `renderTree` | 默认空装饰器 | 原树输出保持不变 |
+| 属性语义 | `AttributeHandler` | `cli.ts` 的 `set` | 默认属性 fallback 调用 `Shape.setAttribute` | 无专用处理器时沿用 Phase 1 属性规则 |
+
+各注册表以稳定名称索引；空名称和重复名称会在注册时抛出错误。`AttributeHandler` 专用处理器必须唯一命中；多个处理器同时命中时命令失败并由 `MutationCommand` 恢复文档快照。默认属性处理器标记为 fallback，不与专用处理器竞争。
+
+该阶段只建立代码装配与注册契约。配置加载、插件清单校验和失败隔离在后续阶段实现。
+
 ## 模块划分
 
 ```plantuml
 @startuml
-[CLI] --> [Commands]
+[CLI] --> [ExtensionHost]
 [CLI] --> [SvgCodec]
+[ExtensionHost] --> [Extension Contracts]
+[ShapeFactory] --> [ExtensionHost]
+[SvgCodec] --> [ShapeFactory]
 [Commands] --> [Domain]
-[SvgCodec] --> [Domain]
+[Extension Contracts] ..> [Domain]
 [Domain] --> [Shape subclasses]
 @enduml
 ```
