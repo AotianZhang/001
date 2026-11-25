@@ -17,9 +17,12 @@ export interface ShapeProvider {
 export interface Command {
   readonly name: string;
   readonly help: string;
-  execute(args: string[]): string | undefined;
+  execute(args: string[], context: CommandContext): string | undefined;
 }
 
+export interface CommandContext {
+  getDocument(): DocumentModel | undefined;
+}
 
 export interface TreeDecorator {
   readonly name: string;

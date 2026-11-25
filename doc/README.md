@@ -2,25 +2,92 @@
 
 ## Phase 2 扩展框架（阶段一）
 
-扩展点契约位于 `src/extensions/Contracts.ts`，`ExtensionHost` 提供唯一注册表。默认启动在 `src/cli.ts` 装配 `BuiltinShapePlugin` 和 `BuiltinSupportPlugin`；命令分发、图形构造与 SVG 读回均经过注册表。插件只接触契约和公开领域对象，不需要访问 CLI 的私有状态。
+扩展点契约位于 `src/extensions/Contracts.ts`，`ExtensionHost` 提供唯一注册表。阶段二起，`src/cli.ts` 为入口与组合根，`src/application.ts` 的 `createApplication` 为每个会话装配内置能力；命令分发、图形构造与 SVG 读回均经过注册表。插件只接触契约和公开领域对象，不访问 CLI 私有状态。
 
 | 扩展点 | 接口 | 内核调用位置 | 当前默认实现 | 无实现时行为 |
 |---|---|---|---|---|
-| 图形 | `ShapeProvider` | `cli.ts` 的 `create`；`ShapeFactory.create/read` | `BuiltinShapePlugin` 注册六种图形 | 创建报 `unknown shape type`；SVG 中不支持的标签跳过 |
-| 命令 | `Command` | `cli.ts` 的 `execute` 通过注册表分发 | 默认装配注册 Phase 1 命令 | 未注册时报 `unknown command` |
-| 树行标签 | `TreeDecorator` | `cli.ts` 的 `renderTree` | 默认空装饰器 | 原树输出保持不变 |
-| 属性语义 | `AttributeHandler` | `cli.ts` 的 `set` | 默认属性 fallback 调用 `Shape.setAttribute` | 无专用处理器时沿用 Phase 1 属性规则 |
+| 图形 | `ShapeProvider` | `application.ts` 的 `executeBuiltin/create`；`ShapeFactory.create/read` | `BuiltinShapePlugin` 注册六种图形 | 创建报 `unknown shape type`；SVG 中不支持的标签跳过 |
+| 命令 | `Command` | `application.ts` 的 `execute` 通过注册表分发 | Phase 1 内置命令与可选的 `stats`、`dir` | 未注册时报 `unknown command` |
+| 树行标签 | `TreeDecorator` | `application.ts` 的 `renderTree` | 默认空装饰器 | 原树输出保持不变 |
+| 属性语义 | `AttributeHandler` | `application.ts` 的 `executeBuiltin/set` | 默认属性 fallback 调用 `Shape.setAttribute` | 无专用处理器时沿用 Phase 1 属性规则 |
 
 各注册表以稳定名称索引；空名称和重复名称会在注册时抛出错误。`AttributeHandler` 专用处理器必须唯一命中；多个处理器同时命中时命令失败并由 `MutationCommand` 恢复文档快照。默认属性处理器标记为 fallback，不与专用处理器竞争。
 
 该阶段只建立代码装配与注册契约。配置加载、插件清单校验和失败隔离在后续阶段实现。
 
-## 模块划分
+## 命令插件（阶段二）
+
+`src/plugins/stats` 与 `src/plugins/dir` 是分开的插件包，各自有 `package.json` 和 `contributes.commands`。两个插件均由类实现，命令名、help 与参数校验都由命令类提供。`Command.execute(args, context)` 接收 `CommandContext`；目前上下文只提供 `getDocument()`，插件不依赖宿主装配模块。`createApplication(plugins)` 为每个会话隔离文档、历史与注册表；导入 CLI 不会启动 readline。`help` 按注册顺序读取各命令的 help 文案。
+
+### 使用与启停
+
+在仓库根目录运行（PowerShell）：
+
+```powershell
+. ..\.tools\activate.ps1
+npm run cli
+# 禁用单个插件
+npm run cli -- --no-stats
+npm run cli -- --no-dir
+# Phase 1 兼容性模式
+npm run cli -- --no-stats --no-dir
+```
+
+已启用的插件出现在 help 中；未启用时输出 `error: unknown command: stats` 或 `error: unknown command: dir`。`stats`、`dir` 都不接收参数。后续阶段五实现配置加载；本阶段未宣称完成配置装配与 A/B 一致性验收。
+
+`stats` 从根的子节点按顺序深度优先遍历；以 Map 保留叶子类型第一次出现的顺序。普通分组与复合容器（包括空容器）只计入 containers，SVG 根不计数。例如：
+
+```text
+init
+create g flow
+create rect r1 1 2 30 40 red in flow
+create text t1 5 6 "Hello" in flow
+stats
+```
+
+最后输出 `rect: 1  text: 1  (total 2, containers 1)`。统计不经过 MutationCommand，不进入 undo 栈。
+
+### dir 的适配器模式
+
+| 角色 | 代码 | 职责 |
+|---|---|---|
+| Client | `DirCommand.execute` | 校验参数、读取目录、排序和格式化 |
+| Target | `DirectoryAccess.list` | 抽象目录读取操作，只返回名称与类别 |
+| Adapter | `NodeDirectoryAdapter.list` | 将 Node Dirent 转为 DirectoryEntry |
+| Adaptee | Node `fs.readdirSync` | 访问真实文件系统 |
+
+组合根创建适配器并传入 `DirPlugin`，命令本身不导入 `node:fs`。工作目录在应用创建时取 CLI 进程的 `process.cwd()`；`read/save` 不改变它。文件和目录均只列直接子项，隐藏项保留，`.` 与 `..` 排除。目录在前，其余项在后，各组按 JavaScript 字符串 UTF-16 顺序比较，避免依赖操作系统区域设置。符号链接、junction 与其他特殊项显示为 `[FILE]`，不跟随其目标。
+
+空目录输出 `(empty directory)`。读取失败输出 `error: cannot read directory: <path>` 并返回，不改变文档或历史。两条命令都不经过编辑事务；`dir` 完全不查询文档。当前模型尚无独立 dirty 字段，已验证内容、文件路径、工作目录、undo/redo 与 I/O 撤销限制不受影响；保存点 dirty 状态机属于标签阶段。
+
+### 验证与独立测试
+
+```powershell
+npm test
+npm run test:stats
+npm run test:dir
+npm run typecheck
+npm run test:compatibility
+```
+
+`stats.test.ts` 覆盖空文档、空容器、嵌套与 box 型容器、首次出现顺序、非法参数及非修改行为；`dir.test.ts` 用测试替身验证排序、隐藏项、空目录、读取失败、特殊项及重复输出稳定性，再用临时目录与真实适配器验证。两套插件测试分别运行，不需要其他插件。`command-plugins.test.ts` 验证注册、help、单独启停、CLI 子进程、未初始化 dir、read/save 后工作目录与撤销限制、成功/失败查询后的 undo/redo。
+
+`compatibility.test.ts` 以 Phase 1 的 `final` tag 为基线，从 Git 历史提取原始代码，用 36 条固定命令比较全部输出（含 help、六种图形、分组、读写、撤销、异常）。这不等于已跑完缺失的 `phase_cli_1.md` 全部指定会话。
+
+## 当前模块划分
 
 ```plantuml
 @startuml
-[CLI] --> [ExtensionHost]
-[CLI] --> [SvgCodec]
+[CLI] --> [Application]
+[CLI] --> [StatsPlugin]
+[CLI] --> [DirPlugin]
+[CLI] --> [NodeDirectoryAdapter]
+[Application] --> [ExtensionHost]
+[Application] --> [SvgCodec]
+[StatsPlugin] --> [Extension Contracts]
+[DirPlugin] --> [Extension Contracts]
+[DirPlugin] --> [DirectoryAccess]
+[NodeDirectoryAdapter] ..|> [DirectoryAccess]
 [ExtensionHost] --> [Extension Contracts]
 [ShapeFactory] --> [ExtensionHost]
 [SvgCodec] --> [ShapeFactory]
@@ -33,7 +100,9 @@
 - `src/domain`：`DocumentModel` 管理唯一 id 索引和根容器；`Shape` 及其多态子类封装几何、移动、缩放和 SVG 序列化；`ShapeFactory` 是类型名到类的唯一工厂分派点。
 - `src/commands`：Command 接口、History，以及 `MutationCommand`。每条编辑命令保存前后文档快照，因此一个命令对应一个 undo 单元，失败会回滚。
 - `src/io`：`SvgCodec` 负责 SVG XML 读写、缺失 id 自动分配和警告。
-- `src/cli.ts`：REPL、参数 tokenization、命令名到处理逻辑的分派、统一错误输出。
+- `src/application.ts`：隔离的会话状态、参数 tokenization、内置命令与注册表分派。
+- `src/cli.ts`：REPL、可选命令插件的组合根、启动开关与统一错误输出。
+- `src/plugins`：独立命令插件与目录访问适配器。
 
 ## 设计模式的选择
 
@@ -50,7 +119,7 @@
 3. SVG 属性与 XML 方言可能扩展：序列化集中在图形类，文件解析集中在 `SvgCodec`。
 4. 复杂编辑的性能可能变化：当前快照方案清晰可靠，Phase 1 不为大型文档提前引入增量补偿。
 
-# 过程记录
+# Phase 1 设计与过程记录（历史说明）
 
 先按规格拆出领域模型、IO、命令和 CLI 四层；实现运行时发现 Node 的 type stripping 不支持参数属性，改用 Node 24 的 `--experimental-transform-types`，并把类型导入改为 `import type`。随后用题目给出的典型会话回放，修正了可选 fill/stroke、树形缩进和 IO 后禁止 undo 的行为。
 
