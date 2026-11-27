@@ -5,11 +5,14 @@ export interface ShapeData {
   id: string;
   attributes: Attrs;
   text?: string;
+  children?: readonly Shape[];
 }
 
 export interface ShapeProvider {
   readonly name: string;
   readonly svgTag: string;
+  /** Specialized readers override the generic SVG-tag provider when they match. */
+  matches?(data: ShapeData): boolean;
   create(id: string, args: string[]): Shape;
   read(data: ShapeData): Shape;
 }
@@ -22,6 +25,7 @@ export interface Command {
 
 export interface CommandContext {
   getDocument(): DocumentModel | undefined;
+  readonly quotedArguments?: readonly boolean[];
 }
 
 export interface TreeDecorator {

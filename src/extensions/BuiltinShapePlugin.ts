@@ -44,7 +44,11 @@ const providers: ShapeProvider[] = [
   createProvider('ellipse', 'ellipse', 4, 'fill', (id, a, s) => new EllipseShape(id, numberValue('cx', a[0]), numberValue('cy', a[1]), numberValue('rx', a[2]), numberValue('ry', a[3]), s), d => new EllipseShape(d.id, ...fromData(d, ['cx', 'cy', 'rx', 'ry']) as [number, number, number, number], styles(d))),
   createProvider('line', 'line', 4, 'stroke', (id, a, s) => new LineShape(id, numberValue('x1', a[0]), numberValue('y1', a[1]), numberValue('x2', a[2]), numberValue('y2', a[3]), s), d => new LineShape(d.id, ...fromData(d, ['x1', 'y1', 'x2', 'y2']) as [number, number, number, number], styles(d))),
   createProvider('text', 'text', 3, undefined, (id, a, s) => new TextShape(id, numberValue('x', a[0]), numberValue('y', a[1]), a[2], s), d => new TextShape(d.id, ...fromData(d, ['x', 'y']) as [number, number], d.text ?? '', styles(d))),
-  createProvider('g', 'g', 0, undefined, (id, _a, s) => new GroupShape(id, s), d => new GroupShape(d.id, styles(d), d.attributes['data-kind'] === 'box' ? 'box' : 'g'))
+  createProvider('g', 'g', 0, undefined, (id, _a, s) => new GroupShape(id, s), d => {
+    const group = new GroupShape(d.id, styles(d));
+    for(const child of d.children ?? [])group.addChild(child);
+    return group;
+  })
 ];
 
 export class BuiltinShapePlugin implements ExtensionPlugin {

@@ -12,7 +12,10 @@ export class ShapeFactory {
   }
 
   read(svgTag: string, data: ShapeData): Shape | undefined {
-    const provider = this.extensions.shapeProviders().find(item => item.svgTag === svgTag);
+    const candidates = this.extensions.shapeProviders().filter(item => item.svgTag === svgTag);
+    const matches = candidates.filter(item => item.matches?.(data));
+    if(matches.length > 1)throw new Error(`ambiguous shape readers: ${svgTag}`);
+    const provider = matches[0] ?? candidates.find(item => !item.matches);
     return provider?.read(data);
   }
 

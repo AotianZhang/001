@@ -5,10 +5,23 @@ export class DocumentModel {
   private byId = new Map<string, Shape>();
   path?: string;
   constructor(public width=800, public height=600){this.byId.set(this.root.id,this.root);}
-  register(shape:Shape):void{if(this.byId.has(shape.id))throw new Error(`id already exists: ${shape.id}`); this.byId.set(shape.id,shape); for(const c of shape.children())this.register(c);}
+  register(shape:Shape):void{
+    const pending = new Map<string, Shape>();
+    const inspect = (node: Shape): void => {
+      if(this.byId.has(node.id)||pending.has(node.id))throw new Error(`id already exists: ${node.id}`);
+      pending.set(node.id,node);
+      for(const child of node.children())inspect(child);
+    };
+    inspect(shape);
+    for(const [id,node] of pending)this.byId.set(id,node);
+  }
   unregister(shape:Shape):void{for(const c of shape.children())this.unregister(c); this.byId.delete(shape.id);}
   find(id:string):Shape|undefined{return this.byId.get(id);}
-  add(shape:Shape,parent:GroupShape=this.root):void{this.register(shape); parent.addChild(shape);}
+  add(shape:Shape,parent:GroupShape=this.root):void{
+    this.register(shape);
+    try { parent.addChild(shape); }
+    catch(error) { this.unregister(shape); throw error; }
+  }
   remove(shape:Shape):number{const p=shape.parent;if(!p)throw new Error('cannot remove root'); const i=p.removeChild(shape);this.unregister(shape);return i;}
   count():number{return this.byId.size-1;}
   all():Shape[]{return [...this.byId.values()].filter(s=>s!==this.root);}
