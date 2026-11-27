@@ -1,0 +1,8 @@
+{
+  "files": 24,
+  "changedSinceIntermediateSnapshot": [
+    "src/application.ts",
+    "src/extensions/Contracts.ts"
+  ],
+  "note": "These snapshots record framework preparation, not Git commit-boundary acceptance."
+}

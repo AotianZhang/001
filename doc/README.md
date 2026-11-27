@@ -30,7 +30,7 @@ npm run cli
 npm run cli -- --no-stats
 npm run cli -- --no-dir
 # Phase 1 兼容性模式
-npm run cli -- --no-stats --no-dir
+npm run cli -- --no-stats --no-dir --no-box
 ```
 
 已启用的插件出现在 help 中；未启用时输出 `error: unknown command: stats` 或 `error: unknown command: dir`。`stats`、`dir` 都不接收参数。后续阶段五实现配置加载；本阶段未宣称完成配置装配与 A/B 一致性验收。
@@ -73,6 +73,27 @@ npm run test:compatibility
 `stats.test.ts` 覆盖空文档、空容器、嵌套与 box 型容器、首次出现顺序、非法参数及非修改行为；`dir.test.ts` 用测试替身验证排序、隐藏项、空目录、读取失败、特殊项及重复输出稳定性，再用临时目录与真实适配器验证。两套插件测试分别运行，不需要其他插件。`command-plugins.test.ts` 验证注册、help、单独启停、CLI 子进程、未初始化 dir、read/save 后工作目录与撤销限制、成功/失败查询后的 undo/redo。
 
 `compatibility.test.ts` 以 Phase 1 的 `final` tag 为基线，从 Git 历史提取原始代码，用 36 条固定命令比较全部输出（含 help、六种图形、分组、读写、撤销、异常）。这不等于已跑完缺失的 `phase_cli_1.md` 全部指定会话。
+
+## box 与属性事务（阶段三）
+
+默认启用独立的 src/plugins/box 插件包，用 --no-box 禁用。示例：
+
+```text
+init
+create g flow
+create box n1 120 100 160 60 "开始" in flow
+set n1 fill #f5a623
+set n1 label "处理数据 v2"
+undo
+redo
+tree
+```
+
+box 是 g 型复合容器，必需子部件是 n1-rect 和 n1-label，创建前检查整个子树 ID。fill 修改内部矩形，label 修改内部文字；每条 set 是一个 undo 单元。支持嵌套、整体移动与缩放；禁止 ungroup 和移走/删除必需部件。读回时安装插件则验证完整结构，未安装则降级普通 g。
+
+核心扩展点调用位置仍为表中位置；专用属性分发抽取为 src/extensions/AttributeDispatcher.ts 的 applyAttribute。ShapeProvider 增加可选 matches(data) 与完整 children 数据，使内核按契约选择读回器而不枚举复合类型。
+
+详细决策与证据见 [属性事务 ADR](adr/001-attribute-transactions.md)、[读回 ADR](adr/002-complete-subtree-reading.md)、[box 不变量 ADR](adr/003-box-invariants.md) 及 [阶段三报告](stage-three-report.md)。运行 npm run test:box 可单独验证本阶段；transcript/box-stage-three.txt 是可重放的演示输入。
 
 ## 当前模块划分
 

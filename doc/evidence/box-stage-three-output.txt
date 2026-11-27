@@ -1,0 +1,25 @@
+canvas 800x600 created
+g#flow created
+g#n1 created in g#flow
+g#n1 updated: fill="#f5a623"
+g#n1 updated: label="处理数据 v2"
+svg (800x600)
+└── g#flow
+    └── g#n1 (box)
+        ├── rect#n1-rect  x=120 y=100 w=160 h=60 fill=#f5a623
+        └── text#n1-label  (140,135) "处理数据 v2"
+undone
+svg (800x600)
+└── g#flow
+    └── g#n1 (box)
+        ├── rect#n1-rect  x=120 y=100 w=160 h=60 fill=#f5a623
+        └── text#n1-label  (140,135) "开始"
+redone
+g#n1 moved by (20,10)
+rect: 1  text: 1  (total 2, containers 2)
+error: cannot remove required component: n1-rect
+svg (800x600)
+└── g#flow
+    └── g#n1 (box)
+        ├── rect#n1-rect  x=140 y=110 w=160 h=60 fill=#f5a623
+        └── text#n1-label  (160,145) "处理数据 v2"

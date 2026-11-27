@@ -1,0 +1,14 @@
+# Stage three demo: commands only, no prompts or expected output.
+init
+create g flow
+create box n1 120 100 160 60 "开始" in flow
+set n1 fill #f5a623
+set n1 label "处理数据 v2"
+tree
+undo
+tree
+redo
+move n1 20 10
+stats
+delete n1-rect
+tree

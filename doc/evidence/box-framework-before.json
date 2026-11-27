@@ -1,0 +1,98 @@
+[
+  {
+    "path": "src/application.ts",
+    "sha256": "78DCAE9B3AC1D3AF1E9A3F7B34A226BDD8890EFE5123E1ACF5329DEC3886F070"
+  },
+  {
+    "path": "src/commands/BasicCommands.ts",
+    "sha256": "ECB060BE3FAAD7AD8F403B0D64AE694E8436C6B60F7E8EF14BC7EDCD296A7B62"
+  },
+  {
+    "path": "src/commands/Command.ts",
+    "sha256": "589603D56DC9D2BE774F82CDA299A408B6E890ED20F6C8CDA68016D12FD5D7AC"
+  },
+  {
+    "path": "src/domain/CircleShape.ts",
+    "sha256": "4024E7417ADDF6B0220DE7A8B74C64DB52DB1CDF5346BE92BEB43550EE8E0BED"
+  },
+  {
+    "path": "src/domain/Document.ts",
+    "sha256": "56C05156A93BC7C4A7E066EAAA1925E247A034C8EC7794D7C7A4E081D80D4484"
+  },
+  {
+    "path": "src/domain/EllipseShape.ts",
+    "sha256": "783685DE9884A675EE7C713F3D1E1A420F089A4F4A428546EAE86947666EFBAC"
+  },
+  {
+    "path": "src/domain/GroupShape.ts",
+    "sha256": "BF1E37F652B440C95795130F4561D8E7C8A9C93826B57C6676E69BF4D8D01952"
+  },
+  {
+    "path": "src/domain/LineShape.ts",
+    "sha256": "E94F5DF8EA1EC7EA6A09991DD8173CE24BE45FEDBE52F21AEBCAED5EA7CE4499"
+  },
+  {
+    "path": "src/domain/RectShape.ts",
+    "sha256": "EE1E4AF895F7C58D2214B16E0CE26086E2FE3C9BC53CA4C0D20AAD33AD545754"
+  },
+  {
+    "path": "src/domain/Shape.ts",
+    "sha256": "7F41F29FA2F9A0813074C7AE376BB8D14E3BCE808A0A74F7261CB619BF76B5FE"
+  },
+  {
+    "path": "src/domain/ShapeFactory.ts",
+    "sha256": "62A4D44DC093EB712D93DFC76082F9BA60FCE4F5E1A2475F1240092E7854D3E6"
+  },
+  {
+    "path": "src/domain/TextShape.ts",
+    "sha256": "B3B9DCFD323D04C23ADEE0693EB73A61D07AFEFA43231611AC2E6047B2A77E80"
+  },
+  {
+    "path": "src/extensions/AttributeDispatcher.ts",
+    "sha256": "3D53D3B28059F1FCF2E2E4D2CA424139011B4257E4EF0F4C96809B1F0B9ABE42"
+  },
+  {
+    "path": "src/extensions/BuiltinShapePlugin.ts",
+    "sha256": "7B8EC6F2902CBD52FDA2C24936533049EA4FC32E44BB74145695D96DB74FF59F"
+  },
+  {
+    "path": "src/extensions/BuiltinSupportPlugin.ts",
+    "sha256": "5B075607963D84B116B2831813F966EDE62C02C7DC1D8C426F04D503ED59D7D2"
+  },
+  {
+    "path": "src/extensions/Contracts.ts",
+    "sha256": "FB1E44F422C0362D1D65430B2183788A4EBDF0EE3058A7F73F952F206182936D"
+  },
+  {
+    "path": "src/extensions/ExtensionHost.ts",
+    "sha256": "37B172A391C48EE0BC502AA4A8BCD3FF78555722F1118EC4C360191928DB259E"
+  },
+  {
+    "path": "src/io/SvgCodec.ts",
+    "sha256": "8C899FCF07410228D0A0E57CEF02A9B9D74DC3422A827E3313D5ED0D285A8009"
+  },
+  {
+    "path": "src/plugins/dir/DirectoryAccess.ts",
+    "sha256": "CE3DB7A1FD3DE7257210EE45C57290C5A72353D615BDBD1FE07EFD5D050B938C"
+  },
+  {
+    "path": "src/plugins/dir/DirPlugin.ts",
+    "sha256": "D7A17FC7E67EE21F8F4667A633D66B7346D391A4DF7F8C4DA5586CBAA516341C"
+  },
+  {
+    "path": "src/plugins/dir/NodeDirectoryAdapter.ts",
+    "sha256": "66F7F5A0906C0912AE19DF29FDCC014DF94B3765A601742DDAE0B28924910567"
+  },
+  {
+    "path": "src/plugins/dir/package.json",
+    "sha256": "ECC97320E9916FACE792FE4C4129F73ADDC936DB6BE7349AC44414D152687002"
+  },
+  {
+    "path": "src/plugins/stats/package.json",
+    "sha256": "F894258B20F5D2333DAD9F54285315AF7CDC4F3697C2D6A32D1B2F67CBEFE5AF"
+  },
+  {
+    "path": "src/plugins/stats/StatsPlugin.ts",
+    "sha256": "E09B933E2CAF1B3E913766DCB07B50C37BB1DA494531AD5DBAD80C500053E5FF"
+  }
+]

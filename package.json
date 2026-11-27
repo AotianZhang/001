@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "cli": "node --experimental-transform-types src/cli.ts",
-    "test": "node --experimental-transform-types tests/smoke.test.ts && node --experimental-transform-types tests/extensions.test.ts && node --experimental-transform-types tests/stats.test.ts && node --experimental-transform-types tests/dir.test.ts && node --experimental-transform-types tests/command-plugins.test.ts",
+    "test": "node --experimental-transform-types tests/smoke.test.ts && node --experimental-transform-types tests/extensions.test.ts && node --experimental-transform-types tests/stats.test.ts && node --experimental-transform-types tests/dir.test.ts && node --experimental-transform-types tests/command-plugins.test.ts && node --experimental-transform-types tests/box.test.ts && node --experimental-transform-types tests/box-integration.test.ts",
+    "test:box": "node --experimental-transform-types tests/box.test.ts && node --experimental-transform-types tests/box-integration.test.ts",
     "test:stats": "node --experimental-transform-types tests/stats.test.ts",
     "test:dir": "node --experimental-transform-types tests/dir.test.ts",
     "typecheck": "tsc --project tsconfig.json",
