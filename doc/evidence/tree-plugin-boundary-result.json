@@ -1,0 +1,12 @@
+{
+  "checkedPreparedFiles": 28,
+  "changedPreparedFiles": [],
+  "unexpectedRuntimeFiles": [],
+  "allowedNewPluginDirectories": [
+    "src/plugins/tree-star/",
+    "src/plugins/tree-box-type/"
+  ],
+  "excludedCompositionRoot": "src/cli.ts",
+  "result": "passed",
+  "scope": "Working-tree hash comparison after stage-four framework preparation; not Git commit-boundary proof."
+}

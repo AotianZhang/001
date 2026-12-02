@@ -1,0 +1,7 @@
+{
+  "name": "@svgframe/plugin-tree-box-type",
+  "private": true,
+  "type": "module",
+  "main": "BoxTypeLabelPlugin.ts",
+  "contributes": { "decorators": ["box-type-label"] }
+}

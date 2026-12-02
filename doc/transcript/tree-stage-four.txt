@@ -1,0 +1,16 @@
+# Stage four: deterministic commands, no prompts or example output.
+init 400 200
+create g flow
+create box b 10 20 100 40 "开始" in flow
+tree
+save checkpoint.svg
+tree
+set b label "处理数据"
+tree
+undo
+tree
+redo
+tree
+set b fill #f5a623
+delete b-rect
+tree

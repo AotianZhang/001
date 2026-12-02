@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 图形 | `ShapeProvider` | `application.ts` 的 `executeBuiltin/create`；`ShapeFactory.create/read` | `BuiltinShapePlugin` 注册六种图形 | 创建报 `unknown shape type`；SVG 中不支持的标签跳过 |
 | 命令 | `Command` | `application.ts` 的 `execute` 通过注册表分发 | Phase 1 内置命令与可选的 `stats`、`dir` | 未注册时报 `unknown command` |
-| 树行标签 | `TreeDecorator` | `application.ts` 的 `renderTree` | 默认空装饰器 | 原树输出保持不变 |
+| 树行标签 | `TreeDecorator` | `rendering/TreeRenderer.ts` 的 `renderTree`；`ExtensionHost.notifyDocument` 通知成功操作 | 空装饰器、可选 modified-star 与 box-type-label | 原树输出保持不变，box 不追加类型标签 |
 | 属性语义 | `AttributeHandler` | `application.ts` 的 `executeBuiltin/set` | 默认属性 fallback 调用 `Shape.setAttribute` | 无专用处理器时沿用 Phase 1 属性规则 |
 
 各注册表以稳定名称索引；空名称和重复名称会在注册时抛出错误。`AttributeHandler` 专用处理器必须唯一命中；多个处理器同时命中时命令失败并由 `MutationCommand` 恢复文档快照。默认属性处理器标记为 fallback，不与专用处理器竞争。
@@ -30,7 +30,7 @@ npm run cli
 npm run cli -- --no-stats
 npm run cli -- --no-dir
 # Phase 1 兼容性模式
-npm run cli -- --no-stats --no-dir --no-box
+npm run cli -- --no-stats --no-dir --no-box --no-tree-star --no-box-label
 ```
 
 已启用的插件出现在 help 中；未启用时输出 `error: unknown command: stats` 或 `error: unknown command: dir`。`stats`、`dir` 都不接收参数。后续阶段五实现配置加载；本阶段未宣称完成配置装配与 A/B 一致性验收。
@@ -95,6 +95,33 @@ box 是 g 型复合容器，必需子部件是 n1-rect 和 n1-label，创建前�
 
 详细决策与证据见 [属性事务 ADR](adr/001-attribute-transactions.md)、[读回 ADR](adr/002-complete-subtree-reading.md)、[box 不变量 ADR](adr/003-box-invariants.md) 及 [阶段三报告](stage-three-report.md)。运行 npm run test:box 可单独验证本阶段；transcript/box-stage-three.txt 是可重放的演示输入。
 
+## 树标签插件（阶段四）
+
+默认启用两个互不依赖的标签包：
+
+| 包 | 注册名 | 效果 |
+|---|---|---|
+| src/plugins/tree-star | modified-star | 内容与保存检查点不同时，树行末尾显示 * |
+| src/plugins/tree-box-type | box-type-label | box 容器行末尾显示 (box) |
+
+两个标签按注册顺序拼接，默认显示 (box) *。根节点也支持标签。修改子节点时，其祖先容器与 SVG 根同步标记；新建节点立即标记。成功 save/read 清除星号，init 以空文档建立干净检查点；undo 回到保存内容后清除星号，redo 后重新标记。失败的编辑、保存或读取不改变检查点。星号状态全部封装在装饰器实例中，不写入 SVG，也不影响 show 或历史栈。
+
+```powershell
+# 在仓库根目录
+. ..\.tools\activate.ps1
+npm run cli
+# 单独禁用任一标签
+npm run cli -- --no-tree-star
+npm run cli -- --no-box-label
+# 保留图形插件，只关闭两种标签
+npm run cli -- --no-tree-star --no-box-label
+npm run test:tree
+npm run demo:tree
+npm run check:tree-boundary
+```
+
+框架准备先完成通用文档事件、根标签调用与树渲染抽取，再新增插件；不能把整轮框架准备改动称为零改动。check:tree-boundary 比较准备后的源码哈希，本轮新增标签期间 28 个已有源码文件保持不变；它是阶段四工作区证据，不代替 Git 提交验收，后续合法改动这些文件时该检查会失效。详细语义与限制见 [ADR 004](adr/004-tree-label-state.md)、[阶段四报告](stage-four-report.md)。
+
 ## 当前模块划分
 
 ```plantuml
@@ -103,8 +130,14 @@ box 是 g 型复合容器，必需子部件是 n1-rect 和 n1-label，创建前�
 [CLI] --> [StatsPlugin]
 [CLI] --> [DirPlugin]
 [CLI] --> [NodeDirectoryAdapter]
+[CLI] --> [ModifiedStarPlugin]
+[CLI] --> [BoxTypeLabelPlugin]
 [Application] --> [ExtensionHost]
 [Application] --> [SvgCodec]
+[Application] --> [TreeRenderer]
+[TreeRenderer] --> [Extension Contracts]
+[ModifiedStarPlugin] --> [Extension Contracts]
+[BoxTypeLabelPlugin] --> [Extension Contracts]
 [StatsPlugin] --> [Extension Contracts]
 [DirPlugin] --> [Extension Contracts]
 [DirPlugin] --> [DirectoryAccess]
@@ -124,10 +157,11 @@ box 是 g 型复合容器，必需子部件是 n1-rect 和 n1-label，创建前�
 - `src/application.ts`：隔离的会话状态、参数 tokenization、内置命令与注册表分派。
 - `src/cli.ts`：REPL、可选命令插件的组合根、启动开关与统一错误输出。
 - `src/plugins`：独立命令插件与目录访问适配器。
+- `src/rendering`：只按 TreeDecorator 契约追加标签的通用树渲染器。
 
 ## 设计模式的选择
 
-实现了 Command 模式：编辑操作以 `MutationCommand` 封装，`History` 只依赖 `Command` 接口维护 undo/redo 栈。Composite 由 `GroupShape` 与所有叶子共享 `Shape` 抽象实现，容器和叶子都能 move、scale、delete、set。工厂分派暂时集中在 `ShapeFactory`，命令名分派暂时集中在 CLI，二者是规格允许的两个待重构点。
+实现了 Command 模式：编辑操作以 `MutationCommand` 封装，`History` 只依赖 `Command` 接口维护 undo/redo 栈。Composite 由 `GroupShape` 与所有叶子共享 `Shape` 抽象实现，容器和叶子都能 move、scale、delete、set。Phase 2 中 ShapeFactory 和命令入口已查询扩展注册表；原有命令的执行分支保留在 application.ts。树标签是插件扩展机制，采用文档事件观察与有序组合，不是通过继承包装 Shape 来实现经典 GoF Decorator。
 
 ## 依赖方向规则
 

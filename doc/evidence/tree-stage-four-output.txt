@@ -1,0 +1,39 @@
+canvas 400x200 created
+g#flow created
+g#b created in g#flow
+svg (400x200) *
+└── g#flow *
+    └── g#b (box) *
+        ├── rect#b-rect  x=10 y=20 w=100 h=40 fill=white *
+        └── text#b-label  (30,45) "开始" *
+saved to checkpoint.svg (4 elements)
+svg (400x200)
+└── g#flow
+    └── g#b (box)
+        ├── rect#b-rect  x=10 y=20 w=100 h=40 fill=white
+        └── text#b-label  (30,45) "开始"
+g#b updated: label="处理数据"
+svg (400x200) *
+└── g#flow *
+    └── g#b (box) *
+        ├── rect#b-rect  x=10 y=20 w=100 h=40 fill=white
+        └── text#b-label  (30,45) "处理数据" *
+undone
+svg (400x200)
+└── g#flow
+    └── g#b (box)
+        ├── rect#b-rect  x=10 y=20 w=100 h=40 fill=white
+        └── text#b-label  (30,45) "开始"
+redone
+svg (400x200) *
+└── g#flow *
+    └── g#b (box) *
+        ├── rect#b-rect  x=10 y=20 w=100 h=40 fill=white
+        └── text#b-label  (30,45) "处理数据" *
+g#b updated: fill="#f5a623"
+error: cannot remove required component: b-rect
+svg (400x200) *
+└── g#flow *
+    └── g#b (box) *
+        ├── rect#b-rect  x=10 y=20 w=100 h=40 fill=#f5a623 *
+        └── text#b-label  (30,45) "处理数据" *

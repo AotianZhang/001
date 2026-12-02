@@ -1,0 +1,117 @@
+{
+  "description": "Prepared lifecycle and rendering framework before adding tree-star and tree-box-type plugins. Composition root src/cli.ts is excluded. This is working-tree hash evidence, not Git commit evidence.",
+  "files": [
+    {
+      "path": "src/application.ts",
+      "sha256": "f26f82e7840e26c4b60370b9fe79a99a8ef8649a38e244877bcd5e66e9f95f20"
+    },
+    {
+      "path": "src/commands/BasicCommands.ts",
+      "sha256": "ecb060be3faad7ad8f403b0d64ae694e8436c6b60f7e8ef14bc7edcd296a7b62"
+    },
+    {
+      "path": "src/commands/Command.ts",
+      "sha256": "589603d56dc9d2be774f82cda299a408b6e890ed20f6c8cda68016d12fd5d7ac"
+    },
+    {
+      "path": "src/domain/CircleShape.ts",
+      "sha256": "4024e7417addf6b0220de7a8b74c64db52db1cdf5346be92beb43550ee8e0bed"
+    },
+    {
+      "path": "src/domain/Document.ts",
+      "sha256": "56c05156a93bc7c4a7e066eaaa1925e247a034c8ec7794d7c7a4e081d80d4484"
+    },
+    {
+      "path": "src/domain/EllipseShape.ts",
+      "sha256": "783685de9884a675ee7c713f3d1e1a420f089a4f4a428546eae86947666efbac"
+    },
+    {
+      "path": "src/domain/GroupShape.ts",
+      "sha256": "ec59373f16d6e531b65c8c5308251e42750e36891b3a0419e314cdb8bb95ac95"
+    },
+    {
+      "path": "src/domain/LineShape.ts",
+      "sha256": "e94f5df8ea1ec7ea6a09991dd8173ce24be45fedbe52f21aebcaed5ea7ce4499"
+    },
+    {
+      "path": "src/domain/RectShape.ts",
+      "sha256": "ee1e4af895f7c58d2214b16e0ce26086e2fe3c9bc53ca4c0d20aad33ad545754"
+    },
+    {
+      "path": "src/domain/Shape.ts",
+      "sha256": "7f41f29fa2f9a0813074c7ae376bb8d14e3bce808a0a74f7261cb619bf76b5fe"
+    },
+    {
+      "path": "src/domain/ShapeFactory.ts",
+      "sha256": "62a4d44dc093eb712d93dfc76082f9ba60fce4f5e1a2475f1240092e7854d3e6"
+    },
+    {
+      "path": "src/domain/TextShape.ts",
+      "sha256": "b3b9dcfd323d04c23adee0693eb73a61d07afefa43231611ac2e6047b2a77e80"
+    },
+    {
+      "path": "src/extensions/AttributeDispatcher.ts",
+      "sha256": "3d53d3b28059f1fcf2e2e4d2ca424139011b4257e4ef0f4c96809b1f0b9abe42"
+    },
+    {
+      "path": "src/extensions/BuiltinShapePlugin.ts",
+      "sha256": "7b8ec6f2902cbd52fda2c24936533049ea4fc32e44bb74145695d96db74ff59f"
+    },
+    {
+      "path": "src/extensions/BuiltinSupportPlugin.ts",
+      "sha256": "5b075607963d84b116b2831813f966ede62c02c7dc1d8c426f04d503ed59d7d2"
+    },
+    {
+      "path": "src/extensions/Contracts.ts",
+      "sha256": "21c00725943ddc97cc7eb10a91392b5b2280e0eb7905ecf7792d94e5905ab576"
+    },
+    {
+      "path": "src/extensions/ExtensionHost.ts",
+      "sha256": "0eb438b5cf9e8f206e7edd9b05d9857fe3a87f8055f50da6a25498d47b6b4a3f"
+    },
+    {
+      "path": "src/io/SvgCodec.ts",
+      "sha256": "8c899fcf07410228d0a0e57cef02a9b9d74dc3422a827e3313d5ed0d285a8009"
+    },
+    {
+      "path": "src/plugins/box/BoxPlugin.ts",
+      "sha256": "f97bded015e10d19834406d4f0cf918f01ad761e00b872684f763ca7de07d212"
+    },
+    {
+      "path": "src/plugins/box/BoxShape.ts",
+      "sha256": "18b4b2fe25d6ff6e02dd91db4fddfd1480f2e754937395c7e73fff2f253b46d0"
+    },
+    {
+      "path": "src/plugins/box/package.json",
+      "sha256": "174abdbd76fb17b35beb8bb67955ae04ff731932007467e12c7afe6dc92da325"
+    },
+    {
+      "path": "src/plugins/dir/DirectoryAccess.ts",
+      "sha256": "ce3db7a1fd3de7257210ee45c57290c5a72353d615bdbd1fe07efd5d050b938c"
+    },
+    {
+      "path": "src/plugins/dir/DirPlugin.ts",
+      "sha256": "d7a17fc7e67ee21f8f4667a633d66b7346d391a4df7f8c4da5586cbaa516341c"
+    },
+    {
+      "path": "src/plugins/dir/NodeDirectoryAdapter.ts",
+      "sha256": "66f7f5a0906c0912ae19df29fdcc014df94b3765a601742ddae0b28924910567"
+    },
+    {
+      "path": "src/plugins/dir/package.json",
+      "sha256": "ecc97320e9916face792fe4c4129f73addc936db6be7349ac44414d152687002"
+    },
+    {
+      "path": "src/plugins/stats/package.json",
+      "sha256": "f894258b20f5d2333dad9f54285315af7cdc4f3697c2d6a32d1b2f67cbefe5af"
+    },
+    {
+      "path": "src/plugins/stats/StatsPlugin.ts",
+      "sha256": "e09b933e2caf1b3e913766dcb07b50c37bb1da494531ad5dbad80c500053e5ff"
+    },
+    {
+      "path": "src/rendering/TreeRenderer.ts",
+      "sha256": "20fbfeb4b5e8a4ebc402c775d150e8909147adc803bfc7c8f6f61fc8cb38c41a"
+    }
+  ]
+}
