@@ -1,4 +1,4 @@
-import type { ExtensionPlugin, ExtensionRegistrar, ShapeProvider, Command, TreeDecorator, AttributeHandler } from './Contracts.ts';
+import type { DocumentEvent, ExtensionPlugin, ExtensionRegistrar, ShapeProvider, Command, TreeDecorator, AttributeHandler } from './Contracts.ts';
 
 export class ExtensionHost implements ExtensionRegistrar {
   private readonly shapes = new Map<string, ShapeProvider>();
@@ -32,6 +32,10 @@ export class ExtensionHost implements ExtensionRegistrar {
   attributeHandlers(): readonly AttributeHandler[] { return [...this.attributes.values()]; }
   shapeProviders(): readonly ShapeProvider[] { return [...this.shapes.values()]; }
   commandsList(): readonly Command[] { return [...this.commands.values()]; }
+
+  notifyDocument(event: DocumentEvent): void {
+    for (const decorator of this.decorators.values()) decorator.onDocumentEvent?.(event);
+  }
 
   private add<T>(registry: Map<string, T>, name: string, value: T, category: string): void {
     if (!name.trim()) throw new Error(`${category} name must not be empty`);

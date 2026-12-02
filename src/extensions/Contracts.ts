@@ -28,8 +28,15 @@ export interface CommandContext {
   readonly quotedArguments?: readonly boolean[];
 }
 
+export interface DocumentEvent {
+  readonly kind: 'initialized' | 'loaded' | 'saved' | 'changed';
+  readonly document: DocumentModel;
+}
+
 export interface TreeDecorator {
   readonly name: string;
+  /** Observe only successful operations; do not mutate the document or throw. */
+  onDocumentEvent?(event: DocumentEvent): void;
   decorate(shape: Shape, document: DocumentModel): string | undefined;
 }
 

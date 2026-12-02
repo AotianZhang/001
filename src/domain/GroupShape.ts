@@ -9,6 +9,6 @@ export class GroupShape extends Shape {
   move(dx:number,dy:number):void{for(const c of this.items)c.move(dx,dy);} scale(f:number):void{for(const c of this.items)c.scale(f);}
   protected geometryAttributes():Attrs{return {};}
   protected setGeometryAttribute(n:string,v:string|undefined):string|undefined{throw new Error(`unknown attribute: ${n}`);}
-  summary():string{return `g#${this.id}${this.kind!=='g'?` (${this.kind})`:''}`;}
+  summary():string{return `g#${this.id}`;}
   toSvg(indent=''):string{const attrs=Object.entries(this.styles).map(([k,v])=>`${k}="${escapeXml(v)}"`).join(' ');const head=`${indent}<g id="${escapeXml(this.id)}"${this.kind!=='g'?` data-kind="${escapeXml(this.kind)}"`:''}${attrs?` ${attrs}`:''}>`;return [head,...this.items.map(c=>c.toSvg(indent+'  ')),`${indent}</g>`].join('\n');}
 }
