@@ -1,9 +1,8 @@
 import type { Shape } from './Shape.ts';
-import type { ShapeData, ShapeProvider } from '../extensions/Contracts.ts';
-import { ExtensionHost } from '../extensions/ExtensionHost.ts';
+import type { ShapeData, ShapeProviderRegistry } from '../extensions/Contracts.ts';
 
 export class ShapeFactory {
-  constructor(private readonly extensions: ExtensionHost) {}
+  constructor(private readonly extensions: ShapeProviderRegistry) {}
 
   create(type: string, id: string, args: string[]): Shape {
     const provider = this.extensions.shape(type);

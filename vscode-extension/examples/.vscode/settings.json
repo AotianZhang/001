@@ -1,0 +1,7 @@
+{
+  "workbench.tree.expandMode": "singleClick",
+  "outline.collapseItems": "alwaysExpand",
+  "editor.minimap.enabled": false,
+  "workbench.startupEditor": "none",
+  "workbench.secondarySideBar.defaultVisibility": "hidden"
+}

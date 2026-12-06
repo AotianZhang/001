@@ -1,0 +1,18 @@
+{
+  "name": "dsh-svg-project-evidence",
+  "version": "0.1.0",
+  "description": "Read-only repository and delivery evidence for SVGFrame agent workflows.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "license": "MIT",
+  "keywords": ["dsh-plugin", "deepseek", "evidence", "svg"],
+  "files": ["dist", "cordis.patch.yml", "README.md"],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5"
+  },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "repository": { "type": "git", "url": "https://github.com/AotianZhang/001.git", "directory": "dsh-plugin" }
+}

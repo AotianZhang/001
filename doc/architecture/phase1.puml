@@ -1,0 +1,23 @@
+@startuml
+title Phase 1 - concentrated dispatch
+package Host {
+  [cli.ts] as CLI
+}
+package Commands {
+  [MutationCommand / History] as History
+}
+package Domain {
+  [DocumentModel] as Doc
+  [ShapeFactory switch] as Factory
+  [Shape hierarchy] as Shape
+}
+[SvgCodec tag branches] as Codec
+CLI --> History
+CLI --> Factory
+CLI --> Doc
+CLI --> Codec
+History --> Doc
+Factory --> Shape
+Codec --> Shape
+Doc --> Shape
+@enduml

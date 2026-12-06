@@ -1,4 +1,5 @@
-export type ShapeType = 'rect' | 'circle' | 'ellipse' | 'line' | 'text' | 'g';
+// Plugin-defined shape names must not require editing a kernel type union.
+export type ShapeType = string;
 export type Attrs = Record<string, string>;
 const shared = new Set(['fill', 'stroke', 'stroke-width']);
 export abstract class Shape {

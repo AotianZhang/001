@@ -54,6 +54,11 @@ export interface ExtensionRegistrar {
   registerAttributeHandler(handler: AttributeHandler): void;
 }
 
+export interface ShapeProviderRegistry {
+  shape(name: string): ShapeProvider | undefined;
+  shapeProviders(): readonly ShapeProvider[];
+}
+
 export interface ExtensionPlugin {
   readonly manifest?: PluginManifest;
   activate(registrar: ExtensionRegistrar, options?: unknown, environment?: PluginEnvironment): void;

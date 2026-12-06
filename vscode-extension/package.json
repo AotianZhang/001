@@ -1,0 +1,25 @@
+{
+  "name": "svgframe-svg-tools",
+  "displayName": "SVGFrame SVG Tools",
+  "description": "SVG file badges and native hierarchical Outline with source navigation.",
+  "version": "0.1.0",
+  "type": "module",
+  "publisher": "AotianZhang",
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "main": "./dist/extension.cjs",
+  "activationEvents": ["onStartupFinished", "onLanguage:xml", "onLanguage:svg"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true } },
+  "scripts": {
+    "build": "node ../scripts/build-vscode.mjs",
+    "test": "node ../scripts/test-vscode.mjs"
+  },
+  "repository": { "type": "git", "url": "https://github.com/AotianZhang/001.git" },
+  "devDependencies": {},
+  "contributes": {
+    "commands": [
+      { "command": "svgframe.openExample", "title": "SVGFrame: Open SVG Example" }
+    ]
+  }
+}

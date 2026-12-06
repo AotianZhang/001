@@ -1,0 +1,44 @@
+@startuml
+title Phase 2 - contracts and plugin composition
+package "Composition / Host" {
+  [CLI] as CLI
+  [PluginLoader] as Loader
+  [Application session] as App
+}
+package "Kernel API" {
+  interface ShapeProvider
+  interface Command
+  interface AttributeHandler
+  interface TreeDecorator
+  [ExtensionHost transaction] as Host
+  [DocumentModel / Shape] as Domain
+  [SvgCodec / ShapeFactory] as Codec
+  [History / MutationCommand] as History
+  [TreeRenderer] as Renderer
+}
+package Plugins {
+  [Builtins]
+  [stats / dir]
+  [box]
+  [tree-star / tree-box-type]
+}
+CLI --> Loader
+CLI --> App
+Loader --> Host
+App --> Host
+App --> History
+App --> Codec
+App --> Renderer
+Host --> ShapeProvider
+Host --> Command
+Host --> AttributeHandler
+Host --> TreeDecorator
+Codec --> ShapeProvider
+Renderer --> TreeDecorator
+History --> Domain
+[Builtins] ..|> ShapeProvider
+[stats / dir] ..|> Command
+[box] ..|> ShapeProvider
+[box] ..|> AttributeHandler
+[tree-star / tree-box-type] ..|> TreeDecorator
+@enduml

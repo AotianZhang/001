@@ -1,3 +1,8 @@
 node_modules/
 *.log
 *.svg
+!vscode-extension/examples/**/*.svg
+dist/
+*.vsix
+.vscode-test/
+artifacts/

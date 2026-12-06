@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200">
+  <g id="flow">
+    <rect id="start" x="30" y="40" width="120" height="60" fill="#f5a623"/>
+    <g id="content">
+      <circle id="point" cx="210" cy="70" r="20"/>
+      <text x="40" y="75">开始</text>
+    </g>
+  </g>
+</svg>

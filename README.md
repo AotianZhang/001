@@ -1,4 +1,33 @@
-# SVG Editor CLI
+# SVGFrame — Phase 2
+
+TypeScript SVG CLI with four extension points, code/config plugin assembly, an SVG VSCode extension, and a DSH evidence tool.
+
+## Quick start
+
+Requires Node.js 24 and Git; VSCode is required only for extension tests.
+
+```sh
+npm ci
+npm test
+npm run cli
+npm run cli -- --config plugins.config.json
+npm run typecheck
+```
+
+## Deliverables
+
+- [Architecture, contracts and usage](doc/README.md)
+- [Final report and acceptance status](doc/final-report.md)
+- [VSCode extension](vscode-extension/README.md): npm run build:vscode / npm run test:vscode
+- [DSH plugin](dsh-plugin/README.md): npm run build:dsh / npm run test:dsh
+- [Generated CLI metrics](docs/metrics/README.md): npm run metrics -- --target p2 --verify
+- [Architecture PlantUML](doc/architecture/phase2.puml)
+
+Installable packages are in artifacts/. No API key is needed for CLI or VSCode tests.
+
+The two real UI screenshots and the original Phase 1 assignment transcripts remain explicit acceptance gaps; see the final report rather than interpreting unit tests as screenshot proof.
+
+## Phase 1 historical notes
 
 Phase 1 CLI SVG editor implemented in TypeScript with an object-oriented shape model and the Command pattern for undo/redo.
 
