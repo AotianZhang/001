@@ -1,9 +1,22 @@
 {
   "plugins": [
-    { "module": "./src/plugins/stats" },
-    { "module": "./src/plugins/dir" },
-    { "module": "./src/plugins/box" },
-    { "module": "./src/plugins/tree-box-type" },
-    { "module": "./src/plugins/tree-star" }
+    {
+      "module": "./src/plugins/stats"
+    },
+    {
+      "module": "./src/plugins/dir"
+    },
+    {
+      "module": "./src/plugins/box"
+    },
+    {
+      "module": "./src/plugins/tree-box-type"
+    },
+    {
+      "module": "./src/plugins/tree-star"
+    },
+    {
+      "module": "./src/plugins/demo-note"
+    }
   ]
 }

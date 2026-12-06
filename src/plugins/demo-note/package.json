@@ -1,0 +1,11 @@
+{
+  "name": "@svgframe/plugin-demo-note",
+  "private": true,
+  "type": "module",
+  "main": "DemoNotePlugin.ts",
+  "contributes": {
+    "decorators": [
+      "demo-note"
+    ]
+  }
+}
