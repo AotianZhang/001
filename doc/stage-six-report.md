@@ -29,6 +29,8 @@ TypeScript 7 安装包不再导出旧 Compiler API，因此指标使用单独的
 
 ## 界面证据状态
 
-已真实启动扩展演示窗口，UI 可访问性信息确认 example.svg 存在 SVG file 装饰元数据、普通文件和目录没有。随后 computer-use 的原生通道持续返回用户 Esc 停止状态，即使用户重新允许、重置运行时仍然相同。没有伪造截图。
+原生界面通道恢复后，已保存两张真实 JPEG：`doc/images/vscode-svg-badge.jpg` 和 `doc/images/vscode-svg-outline.jpg`。Explorer 中 example.svg 有 []，notes.txt 和目录 folder.svg 无标记；原生 Outline 展示完整嵌套层级及无 id 的 text；实际点击 rect#start 后源码高亮第 3 行，状态栏为 Ln 3, Col 6。
 
-两张文件标记/Outline 点击定位截图尚未保存；当前已交付的宿主测试报告不替代截图。这是剩余的人工界面验收项。可按 vscode-extension/README.md 启动，展开 Outline，点击 rect#start，保存 Explorer 和第 3 行定位截图至 doc/images/。
+界面验收发现本机 VSCode 符号导航会转入 SVG 图像预览，因此示例工作区新增 `workbench.editorAssociations: { "*.svg": "default" }` 固定文本编辑器。重新点击后定位通过，截图来自修正后的实际结果；VSIX 包含该示例配置。安装到自己的工作区时可通过 Reopen Editor With 设置文本编辑器。
+
+操作与截图 SHA-256 记录在 `doc/evidence/vscode-ui-acceptance.json`。`npm run verify` 检查原始 JPEG 文件头和哈希；测试报告与真实截图各自保留，不相互替代。阶段六验收项已齐备。

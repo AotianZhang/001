@@ -1,4 +1,5 @@
 {
+  "workbench.editorAssociations": { "*.svg": "default" },
   "workbench.tree.expandMode": "singleClick",
   "outline.collapseItems": "alwaysExpand",
   "editor.minimap.enabled": false,

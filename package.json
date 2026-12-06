@@ -20,6 +20,7 @@
     "check:assembly-branches": "node --experimental-transform-types scripts/verify-assembly-branches.ts",
     "test:vscode": "node scripts/test-vscode.mjs",
     "test:dsh": "node --experimental-transform-types tests/dsh-plugin.test.ts",
+    "test:dsh:runtime": "node scripts/check-dsh-runtime.mjs",
     "test:outline": "node --experimental-transform-types tests/svg-outline.test.ts",
     "build:vscode": "node scripts/build-vscode.mjs",
     "metrics": "node --experimental-transform-types scripts/generate-metrics.ts",
@@ -35,6 +36,7 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
     "@deepseek-ai/dsh-tools": "^0.2.2-rc.5",
     "@types/mocha": "^10.0.10",
     "@types/node": "^24.0.0",

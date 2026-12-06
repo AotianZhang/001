@@ -1,0 +1,23 @@
+{
+  "executedAt": "2026-12-06T08:47:40.271Z",
+  "sourceCommit": "03a111ce467079ccc0f87663380db58fbd04eb4b",
+  "archive": "artifacts/dsh-svg-project-evidence-0.1.0.tgz",
+  "archiveSha256": "9733d69279d60e7de49fe38f31e1ab544d214ac8b745a515b1b1c9cfae20f5dc",
+  "host": {
+    "cordis": "4.1.0",
+    "tools": "0.2.2-rc.5",
+    "systemPrompt": "0.2.2-rc.5"
+  },
+  "checks": [
+    "packed entrypoint import",
+    "dependency injection waits for tools",
+    "real ToolsService registration and schema",
+    "tool execution and rendered JSON",
+    "four existing evidence hashes",
+    "read-only Git status",
+    "automatic unregister on plugin unload",
+    "reload after disposal"
+  ],
+  "result": "passed",
+  "scope": "Real Cordis + DSH ToolsService and SystemPrompt; no Web UI, model conversation or marketplace publication."
+}

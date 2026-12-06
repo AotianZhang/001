@@ -1,7 +1,7 @@
 {
-  "sourceCommit": "eb9a1ae793745e496888ec03aa2fc2628cddb55a",
+  "sourceCommit": "03a111ce467079ccc0f87663380db58fbd04eb4b",
   "sourceFingerprint": "90f970f6bdfc5660553fb95d4f205d7ab4db0efd8a080aae720a54feb0763053",
-  "executedAt": "2026-12-06T08:29:38.540Z",
+  "executedAt": "2026-12-06T08:47:54.206Z",
   "node": "v24.22.3",
   "checks": [
     {
@@ -21,6 +21,10 @@
       "exitCode": 0
     },
     {
+      "command": "npm run test:dsh:runtime",
+      "exitCode": 0
+    },
+    {
       "command": "npm run test:vscode",
       "exitCode": 0
     },
@@ -35,21 +39,28 @@
     {
       "command": "npm run check:tree-boundary",
       "exitCode": 0
+    },
+    {
+      "command": "verify recorded native UI evidence and screenshot hashes",
+      "exitCode": 0
     }
   ],
   "artifacts": [
     {
       "path": "artifacts/svgframe-svg-tools-0.1.0.vsix",
-      "sha256": "e0532d34cdecaf7461a29b5f5fa48865d6bc1e43b41157fd2068e7e44ee1636b"
+      "sha256": "3c95e8a26d041d347c1d5643b476f98d7c6e8a540bd3e0eb2cad83880cd034ce"
     },
     {
       "path": "artifacts/dsh-svg-project-evidence-0.1.0.tgz",
-      "sha256": "94cc7eb6a31cc0f8ca9a034bd1c0c850428b4a167d994b1b9fb087c31c339b5b"
+      "sha256": "9733d69279d60e7de49fe38f31e1ab544d214ac8b745a515b1b1c9cfae20f5dc"
     }
   ],
+  "uiEvidence": "doc/evidence/vscode-ui-acceptance.json",
+  "dshRuntimeEvidence": "doc/evidence/dsh-runtime-tests.json",
   "remainingAcceptanceGaps": [
-    "Two real UI screenshots were not saved because the native UI channel remained stopped after Escape.",
-    "The original phase_cli_1.md official sessions were not available; supplemental sessions are explicitly labeled.",
-    "DSH tested with the real SDK and a registrar double; no full DSH Web session or marketplace publication."
+    "The original phase_cli_1.md official sessions were not available; supplemental sessions are explicitly labeled."
+  ],
+  "optionalNotExecuted": [
+    "Full DSH Web/model conversation and marketplace publication; real Cordis/ToolsService lifecycle was tested."
   ]
 }

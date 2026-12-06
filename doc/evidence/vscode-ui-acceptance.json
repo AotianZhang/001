@@ -1,0 +1,34 @@
+{
+  "executedAt": "2026-12-06T08:41:46.271Z",
+  "vscodeVersion": "1.143.1",
+  "windowTitle": "[Extension Development Host] SVGFrame Demo — example.svg [Administrator]",
+  "method": "Native computer-use screenshots and real Outline click; screenshots saved without image edits",
+  "checks": [
+    {
+      "name": "Explorer SVG badge",
+      "result": "passed",
+      "observed": "example.svg has [] badge; notes.txt and folder.svg directory have no badge"
+    },
+    {
+      "name": "Outline hierarchy and no-id element",
+      "result": "passed",
+      "observed": "svg > g#flow > rect#start and g#content > circle#point, text"
+    },
+    {
+      "name": "Click rect#start",
+      "result": "passed",
+      "observed": "Clicked Outline rect#start; text editor highlights source line 3, status Ln 3, Col 6",
+      "precondition": "Demo workspace workbench.editorAssociations maps *.svg to default text editor"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "doc/images/vscode-svg-badge.jpg",
+      "sha256": "6ad654ba14a738ba5278005ed10578de19a34a3d2ac93b2d46a9afbff81251be"
+    },
+    {
+      "path": "doc/images/vscode-svg-outline.jpg",
+      "sha256": "4fd624d5f6f1fc4e49759b93d6e233b814350e8a2633addeb5b918405044a540"
+    }
+  ]
+}

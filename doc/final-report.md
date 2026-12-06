@@ -32,9 +32,9 @@ PlantUML 源文件为 architecture/phase1.puml 和 phase2.puml。CLI 指标位�
 | 代码/配置字节一致 | assembly-parity.json 三组真实 CLI 会话 |
 | 新插件接入 Git 边界 | 两个演示分支及 assembly-branches.json；box/标签真实提交差异 |
 | VSCode file badge 和 Outline | 实现、纯解析测试、真实 Extension Host JSON 报告 |
-| VSCode 两张真实运行截图 | 待补；原生界面通道被 Esc 停止，未伪造 |
+| VSCode 两张真实运行截图 | images/vscode-svg-badge.jpg 与 vscode-svg-outline.jpg；真实点击后定位第 3 行，回执 vscode-ui-acceptance.json |
 | Phase 1 原始 §6/§6.1 全文会话 | 原文未提供；现有补充会话与基线回归不冒称原文全覆盖 |
-| dsh 插件 | 实际 SDK 构建、注册器替身与临时 Git 测试；未运行完整 DSH Web，也未发 npm 市场 |
+| dsh 插件 | SDK 独立测试，以及交付 tgz 在真实 Cordis/ToolsService/SystemPrompt 的加载、执行、卸载与重载；dsh-runtime-tests.json。完整 Web/模型对话及市场发布未执行 |
 | 远程仓库与 p2 | 本轮推送最终提交并打 p2；最终回执记录实际 SHA |
 
 ## 设计决策
@@ -50,6 +50,14 @@ ADR 001—006 覆盖属性契约、完整子树读回、box 不变量、dirty/�
 标准机器安装 Node.js 24 与 VSCode，仓库根执行 npm ci、npm test。CLI：npm run cli 或 npm run cli -- --config plugins.config.json。扩展：npm run build:vscode 后按 vscode-extension/README.md 启动；亦可直接安装 artifacts 中 VSIX。dsh：见 dsh-plugin/README.md。
 
 npm run metrics -- --target p2 --verify 可检查交付指标对应 p2 的源文件指纹。指标记录目标源码提交，随后添加文档/证据的提交不会改变源码指纹。
+
+## 最后两阶段的完成与验收
+
+阶段六（VSCode 实践）的源码、VSIX、机制与复用分析、异常输入测试及两张真实界面截图已经齐备。图像预览关联曾影响点击定位，现由示例工作区显式配置 SVG 使用文本编辑器解决；该配置随示例打包。截图不是模型生成图，原始 JPEG 的哈希保存在界面回执中。
+
+阶段七（交付收尾）的架构图、6 条 ADR、Git 指标、安装包、验收脚本与回执已齐备；`npm run verify` 包含真实扩展宿主、真实 DSH 插件注册生命周期及截图完整性检查。DSH 不需要 API Key 即可完成当前插件的运行时验收，未冒称完成 Web 或模型端到端会话。
+
+尚不能核销的课程条目只有 `phase_cli_1.md` §6/§6.1 原始会话逐条复现：本地课程目录与 Phase 1 `final` 历史均未含该原文，当前保留 36 条基线回归及明确标为补充的会话。取得原文后，需将官方命令与期望结果加入 `doc/transcript/` 并按双装配流程重放；不以自编会话替代这项证据。
 
 ## 限制
 

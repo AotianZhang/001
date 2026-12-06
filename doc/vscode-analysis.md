@@ -35,4 +35,6 @@ Explorer 遇到 URI 时请求装饰：后缀筛选 → workspace.fs.stat → 排
 
 真实宿主测试：激活和注册、badge、普通文件与目录排除、取消、DocumentSymbolProvider 命令、选择范围、WorkspaceEdit 后重取、异常输入与恢复、文件名和原内容不变。报告见 evidence/vscode-extension-tests.json。
 
-本轮界面曾确认 Explorer 的 example.svg 附有 SVG file 元数据且 folder.svg/notes.txt 无该元数据；随后 UI 通道持续返回用户 Esc 停止状态。界面截图与真实点击 Outline 节点的截图尚未保存，因此不把 API 范围断言替代截图验收。需要补两张真实运行截图：Explorer [] 标记、Outline 点击 rect#start 后定位第 3 行。测试报告可重复生成。
+原生界面通道恢复后，真实截图已保存为 [Explorer 标记](images/vscode-svg-badge.jpg) 与 [Outline 点击定位](images/vscode-svg-outline.jpg)。后者来自实际点击 rect#start，显示第 3 行源码与 Ln 3, Col 6；完整层级与无 id 的 text 同屏可见。回执 `evidence/vscode-ui-acceptance.json` 保存原始 JPEG 哈希。
+
+UI 验收还发现宿主的编辑器关联会影响导航：初次点击转入内置图像预览，不能算源码定位通过。示例工作区将 `*.svg` 关联到 `default` 文本编辑器后，重新点击成功。这是宿主编辑器选择策略与插件符号范围职责的边界，配置随示例交付，不修改用户全局设置。

@@ -1,5 +1,7 @@
 # 架构方案
 
+最终验收入口：[完成与验收清单](evidence/acceptance-checklist.md)、[VSCode 真实截图](images/README.md)、[最终报告](final-report.md)。运行 `npm run verify` 检查 CLI、真实 VSCode Extension Host、交付 DSH 包的真实注册生命周期及截图哈希；唯一尚缺的必需外部材料为 Phase 1 官方会话原文。
+
 ## Phase 2 扩展框架（阶段一）
 
 扩展点契约位于 `src/extensions/Contracts.ts`，`ExtensionHost` 提供唯一注册表。阶段二起，`src/cli.ts` 为入口与组合根，`src/application.ts` 的 `createApplication` 为每个会话装配内置能力；命令分发、图形构造与 SVG 读回均经过注册表。插件只接触契约和公开领域对象，不访问 CLI 私有状态。

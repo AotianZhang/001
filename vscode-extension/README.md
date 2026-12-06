@@ -14,6 +14,10 @@ code --new-window --extensionDevelopmentPath "$PWD\vscode-extension" "$PWD\vscod
 
 打开 example.svg，展开 Explorer 下方 Outline。点击 rect#start 应定位到第 3 行。folder.svg 是目录，notes.txt 是普通文件，二者不带 []。也可用命令面板执行 SVGFrame: Open SVG Example。
 
+示例工作区的 `.vscode/settings.json` 将 `*.svg` 的编辑器关联设为 `default`（文本编辑器），避免较新 VSCode 在点击大纲时转入内置图像预览。该设置随安装包的示例一起提供；在自己的工作区也可使用“Reopen Editor With → Text Editor → Set as Default”。插件的大纲工作于 SVG 文本编辑器。
+
+真实界面验收截图见 [文件标记](../doc/images/vscode-svg-badge.jpg) 和 [大纲点击定位](../doc/images/vscode-svg-outline.jpg)。后者来自实际点击 `rect#start`，源码高亮第 3 行，状态栏显示 `Ln 3, Col 6`；完整层级包含无 id 的 `text`。
+
 若使用发布的 VSIX：
 
 ```powershell

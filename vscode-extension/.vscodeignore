@@ -3,4 +3,3 @@ test/**
 tsconfig.json
 dist/test.cjs
 **/*.map
-**/.vscode/**
