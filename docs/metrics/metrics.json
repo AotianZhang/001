@@ -1,0 +1,605 @@
+{
+  "sourceCommit": "eb9a1ae793745e496888ec03aa2fc2628cddb55a",
+  "method": "TypeScript AST: implemented function base 1 + if/loops/case/catch/ternary/&&/||/?? decisions; physical source lines excluding terminal newline; dependencies/tests/build outputs excluded.",
+  "categoryRule": "kernel=domain/io/registry/contracts/rendering/history; assembly=cli/application/assembly; plugins=plugins and Builtin*; VSCode and DSH separately.",
+  "baseline": {
+    "ref": "final",
+    "commit": "aa325dd1d0d886a978c2de7317c2ef41adf6d04a",
+    "files": [
+      {
+        "path": "src/cli.ts",
+        "category": "assembly",
+        "responsibility": "CLI entry and composition root",
+        "blob": "91fd17383fea0353a8080a9887f5c8e3fe238f26",
+        "lines": 44,
+        "nonblankLines": 41,
+        "functions": 28,
+        "decisions": 109,
+        "cyclomatic": 137
+      },
+      {
+        "path": "src/commands/BasicCommands.ts",
+        "category": "kernel",
+        "responsibility": "Undo/redo command history and snapshots",
+        "blob": "880097a77e41e1ef87af5c72e804c6b8b01214ce",
+        "lines": 7,
+        "nonblankLines": 7,
+        "functions": 16,
+        "decisions": 6,
+        "cyclomatic": 22
+      },
+      {
+        "path": "src/commands/Command.ts",
+        "category": "kernel",
+        "responsibility": "Undo/redo command history and snapshots",
+        "blob": "c814e930d52b387e02483d2ae7fe0338070da7a1",
+        "lines": 16,
+        "nonblankLines": 16,
+        "functions": 8,
+        "decisions": 7,
+        "cyclomatic": 15
+      },
+      {
+        "path": "src/domain/CircleShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "f304bb4f1105ffe8e9a328aa89701d1d6a994b2e",
+        "lines": 11,
+        "nonblankLines": 11,
+        "functions": 12,
+        "decisions": 8,
+        "cyclomatic": 20
+      },
+      {
+        "path": "src/domain/Document.ts",
+        "category": "kernel",
+        "responsibility": "Document root, ID index, and cloning",
+        "blob": "6895ea4c1526f799c5057986f267e27473b07688",
+        "lines": 17,
+        "nonblankLines": 17,
+        "functions": 11,
+        "decisions": 8,
+        "cyclomatic": 19
+      },
+      {
+        "path": "src/domain/EllipseShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "504deac18c878afdc567fb9424111cf048a019a5",
+        "lines": 11,
+        "nonblankLines": 11,
+        "functions": 12,
+        "decisions": 11,
+        "cyclomatic": 23
+      },
+      {
+        "path": "src/domain/GroupShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "8b708fd44f6f4d97c33f14d0c7d418e72bc133d9",
+        "lines": 14,
+        "nonblankLines": 14,
+        "functions": 14,
+        "decisions": 8,
+        "cyclomatic": 22
+      },
+      {
+        "path": "src/domain/LineShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "97112848a4d12a1dab02c63f2be2e8302285055b",
+        "lines": 11,
+        "nonblankLines": 11,
+        "functions": 12,
+        "decisions": 6,
+        "cyclomatic": 18
+      },
+      {
+        "path": "src/domain/RectShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "0f5ae2fd66e81ec00061cefbfb3b586a0eacc4f8",
+        "lines": 11,
+        "nonblankLines": 11,
+        "functions": 12,
+        "decisions": 11,
+        "cyclomatic": 23
+      },
+      {
+        "path": "src/domain/Shape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "3f4b91fa8dabfbc89b13e88445a72964141526d6",
+        "lines": 32,
+        "nonblankLines": 32,
+        "functions": 13,
+        "decisions": 12,
+        "cyclomatic": 25
+      },
+      {
+        "path": "src/domain/ShapeFactory.ts",
+        "category": "kernel",
+        "responsibility": "Shape provider dispatch",
+        "blob": "3dc18d802531a9faf90678fd344957e04a038d04",
+        "lines": 4,
+        "nonblankLines": 4,
+        "functions": 1,
+        "decisions": 7,
+        "cyclomatic": 8
+      },
+      {
+        "path": "src/domain/TextShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "c4a932f377b985d3c34f7268de0ad2766b3c2c78",
+        "lines": 14,
+        "nonblankLines": 14,
+        "functions": 16,
+        "decisions": 5,
+        "cyclomatic": 21
+      },
+      {
+        "path": "src/io/SvgCodec.ts",
+        "category": "kernel",
+        "responsibility": "SVG serialization and parsing",
+        "blob": "ae2df001eb90296b4e2b6a373e424d1e15280d92",
+        "lines": 31,
+        "nonblankLines": 30,
+        "functions": 7,
+        "decisions": 39,
+        "cyclomatic": 46
+      }
+    ],
+    "totals": {
+      "kernel": {
+        "files": 12,
+        "lines": 179,
+        "cyclomatic": 262
+      },
+      "assembly": {
+        "files": 1,
+        "lines": 44,
+        "cyclomatic": 137
+      },
+      "plugins": {
+        "files": 0,
+        "lines": 0,
+        "cyclomatic": 0
+      },
+      "vscode": {
+        "files": 0,
+        "lines": 0,
+        "cyclomatic": 0
+      },
+      "dsh": {
+        "files": 0,
+        "lines": 0,
+        "cyclomatic": 0
+      }
+    },
+    "cli": {
+      "files": 13,
+      "lines": 223,
+      "cyclomatic": 399
+    },
+    "sourceFingerprint": "5d81af038819b2f08fee1250b7e9288ee5c171675ca27f78b7a3a12f25cc4e9e"
+  },
+  "target": {
+    "ref": "HEAD",
+    "commit": "eb9a1ae793745e496888ec03aa2fc2628cddb55a",
+    "files": [
+      {
+        "path": "dsh-plugin/src/evidence.ts",
+        "category": "dsh",
+        "responsibility": "Read-only repository evidence query",
+        "blob": "b5feece4b90c9c15b265167485f211d14e600ac1",
+        "lines": 61,
+        "nonblankLines": 58,
+        "functions": 4,
+        "decisions": 10,
+        "cyclomatic": 14
+      },
+      {
+        "path": "dsh-plugin/src/index.ts",
+        "category": "dsh",
+        "responsibility": "Cordis tool registration",
+        "blob": "b99b97277f056a2ba370d99f5d574da1e30f379e",
+        "lines": 22,
+        "nonblankLines": 20,
+        "functions": 3,
+        "decisions": 1,
+        "cyclomatic": 4
+      },
+      {
+        "path": "src/application.ts",
+        "category": "assembly",
+        "responsibility": "Session state and built-in command handling",
+        "blob": "5f13ec5e84f3b4ed91aa6bb640b4a1b428b4b271",
+        "lines": 75,
+        "nonblankLines": 71,
+        "functions": 33,
+        "decisions": 90,
+        "cyclomatic": 123
+      },
+      {
+        "path": "src/assembly/PluginLoader.ts",
+        "category": "assembly",
+        "responsibility": "Configuration, module resolution, and diagnostics",
+        "blob": "58c342b8f64d25723b779045a73499c97b2fc5d9",
+        "lines": 120,
+        "nonblankLines": 111,
+        "functions": 10,
+        "decisions": 42,
+        "cyclomatic": 52
+      },
+      {
+        "path": "src/cli.ts",
+        "category": "assembly",
+        "responsibility": "CLI entry and composition root",
+        "blob": "4d06af770279b39734efe7eecef69cc4662db262",
+        "lines": 87,
+        "nonblankLines": 81,
+        "functions": 7,
+        "decisions": 26,
+        "cyclomatic": 33
+      },
+      {
+        "path": "src/commands/BasicCommands.ts",
+        "category": "kernel",
+        "responsibility": "Undo/redo command history and snapshots",
+        "blob": "880097a77e41e1ef87af5c72e804c6b8b01214ce",
+        "lines": 7,
+        "nonblankLines": 7,
+        "functions": 16,
+        "decisions": 6,
+        "cyclomatic": 22
+      },
+      {
+        "path": "src/commands/Command.ts",
+        "category": "kernel",
+        "responsibility": "Undo/redo command history and snapshots",
+        "blob": "c814e930d52b387e02483d2ae7fe0338070da7a1",
+        "lines": 16,
+        "nonblankLines": 16,
+        "functions": 8,
+        "decisions": 7,
+        "cyclomatic": 15
+      },
+      {
+        "path": "src/domain/CircleShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "f304bb4f1105ffe8e9a328aa89701d1d6a994b2e",
+        "lines": 11,
+        "nonblankLines": 11,
+        "functions": 12,
+        "decisions": 8,
+        "cyclomatic": 20
+      },
+      {
+        "path": "src/domain/Document.ts",
+        "category": "kernel",
+        "responsibility": "Document root, ID index, and cloning",
+        "blob": "f2993d403a2bd7ac9016e951749dc4f12e88bf9c",
+        "lines": 30,
+        "nonblankLines": 30,
+        "functions": 12,
+        "decisions": 11,
+        "cyclomatic": 23
+      },
+      {
+        "path": "src/domain/EllipseShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "504deac18c878afdc567fb9424111cf048a019a5",
+        "lines": 11,
+        "nonblankLines": 11,
+        "functions": 12,
+        "decisions": 11,
+        "cyclomatic": 23
+      },
+      {
+        "path": "src/domain/GroupShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "731cb46a1289745e9ec83c8e47547c05a562735f",
+        "lines": 14,
+        "nonblankLines": 14,
+        "functions": 14,
+        "decisions": 7,
+        "cyclomatic": 21
+      },
+      {
+        "path": "src/domain/LineShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "97112848a4d12a1dab02c63f2be2e8302285055b",
+        "lines": 11,
+        "nonblankLines": 11,
+        "functions": 12,
+        "decisions": 6,
+        "cyclomatic": 18
+      },
+      {
+        "path": "src/domain/RectShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "0f5ae2fd66e81ec00061cefbfb3b586a0eacc4f8",
+        "lines": 11,
+        "nonblankLines": 11,
+        "functions": 12,
+        "decisions": 11,
+        "cyclomatic": 23
+      },
+      {
+        "path": "src/domain/Shape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "05f360b831f97a4520c0fcea53d3c220f1c86278",
+        "lines": 33,
+        "nonblankLines": 33,
+        "functions": 13,
+        "decisions": 12,
+        "cyclomatic": 25
+      },
+      {
+        "path": "src/domain/ShapeFactory.ts",
+        "category": "kernel",
+        "responsibility": "Shape provider dispatch",
+        "blob": "faa839c9e1e2edb66ba701eddc0b5214538c41b3",
+        "lines": 24,
+        "nonblankLines": 20,
+        "functions": 8,
+        "decisions": 3,
+        "cyclomatic": 11
+      },
+      {
+        "path": "src/domain/TextShape.ts",
+        "category": "kernel",
+        "responsibility": "Public shape abstraction",
+        "blob": "c4a932f377b985d3c34f7268de0ad2766b3c2c78",
+        "lines": 14,
+        "nonblankLines": 14,
+        "functions": 16,
+        "decisions": 5,
+        "cyclomatic": 21
+      },
+      {
+        "path": "src/extensions/AttributeDispatcher.ts",
+        "category": "kernel",
+        "responsibility": "Attribute handler selection and fallback",
+        "blob": "cfcefde308eb56ac13f87d83ae306195b7daa1f8",
+        "lines": 16,
+        "nonblankLines": 15,
+        "functions": 3,
+        "decisions": 6,
+        "cyclomatic": 9
+      },
+      {
+        "path": "src/extensions/BuiltinShapePlugin.ts",
+        "category": "plugins",
+        "responsibility": "Default capability assembly plugin",
+        "blob": "797062cba8b5311dd39141deb820cb3c2a9439e3",
+        "lines": 59,
+        "nonblankLines": 54,
+        "functions": 19,
+        "decisions": 10,
+        "cyclomatic": 29
+      },
+      {
+        "path": "src/extensions/BuiltinSupportPlugin.ts",
+        "category": "plugins",
+        "responsibility": "Default capability assembly plugin",
+        "blob": "e856d69c0c4c6769dab6807ed29d68735b50e650",
+        "lines": 31,
+        "nonblankLines": 27,
+        "functions": 7,
+        "decisions": 1,
+        "cyclomatic": 8
+      },
+      {
+        "path": "src/extensions/Contracts.ts",
+        "category": "kernel",
+        "responsibility": "Public extension contracts",
+        "blob": "f949bda4224f0855e152274f3a2588d6dbc8271d",
+        "lines": 80,
+        "nonblankLines": 69,
+        "functions": 0,
+        "decisions": 0,
+        "cyclomatic": 0
+      },
+      {
+        "path": "src/extensions/ExtensionHost.ts",
+        "category": "kernel",
+        "responsibility": "Extension registries and activation transaction",
+        "blob": "edcb1bf78fa69a3dc8295e999d2b300963dd9b55",
+        "lines": 85,
+        "nonblankLines": 78,
+        "functions": 24,
+        "decisions": 26,
+        "cyclomatic": 50
+      },
+      {
+        "path": "src/extensions/PluginManifest.ts",
+        "category": "kernel",
+        "responsibility": "Manifest validation and normalization",
+        "blob": "a41b89fc56d6c8a002eb361b475863a541d488cd",
+        "lines": 26,
+        "nonblankLines": 23,
+        "functions": 4,
+        "decisions": 17,
+        "cyclomatic": 21
+      },
+      {
+        "path": "src/io/SvgCodec.ts",
+        "category": "kernel",
+        "responsibility": "SVG serialization and parsing",
+        "blob": "4c74d0f37014383b4985e00fff1165ad7a76f34c",
+        "lines": 92,
+        "nonblankLines": 86,
+        "functions": 13,
+        "decisions": 19,
+        "cyclomatic": 32
+      },
+      {
+        "path": "src/plugins/box/BoxPlugin.ts",
+        "category": "plugins",
+        "responsibility": "Independent box extension implementation",
+        "blob": "9bc5e33d4446837170fe81df083a061b11073b91",
+        "lines": 52,
+        "nonblankLines": 43,
+        "functions": 8,
+        "decisions": 8,
+        "cyclomatic": 16
+      },
+      {
+        "path": "src/plugins/box/BoxShape.ts",
+        "category": "plugins",
+        "responsibility": "Independent box extension implementation",
+        "blob": "3a83389cd71df68f505262388a325442a1cb2881",
+        "lines": 43,
+        "nonblankLines": 36,
+        "functions": 12,
+        "decisions": 5,
+        "cyclomatic": 17
+      },
+      {
+        "path": "src/plugins/dir/DirPlugin.ts",
+        "category": "plugins",
+        "responsibility": "Independent dir extension implementation",
+        "blob": "9121fd9ec355d62e652f43776b7d56d264e42514",
+        "lines": 44,
+        "nonblankLines": 36,
+        "functions": 10,
+        "decisions": 8,
+        "cyclomatic": 18
+      },
+      {
+        "path": "src/plugins/dir/DirectoryAccess.ts",
+        "category": "plugins",
+        "responsibility": "Independent dir extension implementation",
+        "blob": "936cf4f3fd5a02e98ef5e5883a966dc7a3e3028b",
+        "lines": 8,
+        "nonblankLines": 7,
+        "functions": 0,
+        "decisions": 0,
+        "cyclomatic": 0
+      },
+      {
+        "path": "src/plugins/dir/NodeDirectoryAdapter.ts",
+        "category": "plugins",
+        "responsibility": "Independent dir extension implementation",
+        "blob": "7320cb15c81b98e03da653d88aa312baf410a73f",
+        "lines": 11,
+        "nonblankLines": 10,
+        "functions": 2,
+        "decisions": 2,
+        "cyclomatic": 4
+      },
+      {
+        "path": "src/plugins/stats/StatsPlugin.ts",
+        "category": "plugins",
+        "responsibility": "Independent stats extension implementation",
+        "blob": "69195bcd347ededdd008ef6a2c9cb9164cf95def",
+        "lines": 40,
+        "nonblankLines": 34,
+        "functions": 4,
+        "decisions": 8,
+        "cyclomatic": 12
+      },
+      {
+        "path": "src/plugins/tree-box-type/BoxTypeLabelPlugin.ts",
+        "category": "plugins",
+        "responsibility": "Independent tree-box-type extension implementation",
+        "blob": "93936e2b96cb17038917b3ff16a98926d994a892",
+        "lines": 21,
+        "nonblankLines": 17,
+        "functions": 2,
+        "decisions": 2,
+        "cyclomatic": 4
+      },
+      {
+        "path": "src/plugins/tree-star/ModifiedStarPlugin.ts",
+        "category": "plugins",
+        "responsibility": "Independent tree-star extension implementation",
+        "blob": "4d5a03bd2ce8a004ffc3ddac6343d80512c9d67f",
+        "lines": 51,
+        "nonblankLines": 45,
+        "functions": 7,
+        "decisions": 5,
+        "cyclomatic": 12
+      },
+      {
+        "path": "src/rendering/TreeRenderer.ts",
+        "category": "kernel",
+        "responsibility": "Generic tree output and decorator composition",
+        "blob": "83139c5b74efb48b10e6e94d9c37f80aee17bd75",
+        "lines": 25,
+        "nonblankLines": 24,
+        "functions": 4,
+        "decisions": 6,
+        "cyclomatic": 10
+      },
+      {
+        "path": "vscode-extension/src/extension.ts",
+        "category": "vscode",
+        "responsibility": "VSCode provider registration and adapters",
+        "blob": "0fff3ba45887f702548387060a7efd68046b5632",
+        "lines": 56,
+        "nonblankLines": 50,
+        "functions": 10,
+        "decisions": 9,
+        "cyclomatic": 19
+      },
+      {
+        "path": "vscode-extension/src/outline.ts",
+        "category": "vscode",
+        "responsibility": "XML source offsets and symbol hierarchy",
+        "blob": "2cc347ce7a8b2b5d20678caa31bdf4b7f97c40a2",
+        "lines": 49,
+        "nonblankLines": 47,
+        "functions": 5,
+        "decisions": 7,
+        "cyclomatic": 12
+      }
+    ],
+    "totals": {
+      "kernel": {
+        "files": 17,
+        "lines": 506,
+        "cyclomatic": 344
+      },
+      "assembly": {
+        "files": 3,
+        "lines": 282,
+        "cyclomatic": 208
+      },
+      "plugins": {
+        "files": 10,
+        "lines": 360,
+        "cyclomatic": 120
+      },
+      "vscode": {
+        "files": 2,
+        "lines": 105,
+        "cyclomatic": 31
+      },
+      "dsh": {
+        "files": 2,
+        "lines": 83,
+        "cyclomatic": 18
+      }
+    },
+    "cli": {
+      "files": 30,
+      "lines": 1148,
+      "cyclomatic": 672
+    },
+    "sourceFingerprint": "90f970f6bdfc5660553fb95d4f205d7ab4db0efd8a080aae720a54feb0763053"
+  },
+  "cliDelta": {
+    "files": 17,
+    "lines": 925,
+    "cyclomatic": 273
+  }
+}

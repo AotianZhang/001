@@ -13,6 +13,17 @@
 
 各注册表以稳定名称索引；空名称和重复名称会在注册时抛出错误。`AttributeHandler` 专用处理器必须唯一命中；多个处理器同时命中时命令失败并由 `MutationCommand` 恢复文档快照。默认属性处理器标记为 fallback，不与专用处理器竞争。
 
+当前完整契约的报错与回滚补充如下（前述阶段说明保留开发顺序）：
+
+| 扩展点 | 实现违反契约时的行为 |
+|---|---|
+| ShapeProvider | 缺 create/read、空名、重名在激活时拒绝；读取时多个 matches 命中报 ambiguous shape readers；创建/读回失败不替换活动文档 |
+| Command | 缺 execute/help、空名、重名拒绝整批注册；未加载报 unknown command；编辑异常由 MutationCommand 回滚，查询命令不进历史 |
+| TreeDecorator | 缺 decorate、空名、重名拒绝；无标签输出保持原树；文档事件观察器必须不改文档且不抛错，该行为由插件契约和独立测试保证，未做任意恶意插件沙箱 |
+| AttributeHandler | 缺 handles/apply、空名、重名拒绝；多个专用命中报 ambiguous attribute handlers；apply 抛错恢复整个命令且不再 fallback |
+
+所有可选插件生产装配均由 ExtensionHost.activate 暂存注册、比较 contributes 后提交；清单不符或激活失败丢弃当前插件。插件可依赖公开 Domain 与 Contracts，加载器不导入具体插件。完整交付索引见 [最终报告](final-report.md)、[VSCode 分析](vscode-analysis.md)、[自动指标](../docs/metrics/README.md) 与 [阶段七报告](stage-seven-report.md)。
+
 该阶段只建立代码装配与注册契约。配置加载、插件清单校验和失败隔离在后续阶段实现。
 
 ## 命令插件（阶段二）
