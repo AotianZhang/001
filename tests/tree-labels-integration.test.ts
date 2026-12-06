@@ -43,6 +43,7 @@ assert.equal((both.execute('tree')!.match(/\(box\)/g) ?? []).length, 1, 'type la
 assert.doesNotMatch(both.execute('show b')!, /\(box\)|\*$/, 'tree labels do not leak into show');
 assert.match(both.execute('tree b')!, /^└── g#b \(box\) \*/);
 const thirdLabel: ExtensionPlugin = {
+  manifest: {name: 'test-third', contributes: {decorators:['third-label']}},
   activate(registrar) {
     registrar.registerTreeDecorator({ name: 'third-label', decorate(shape) { return shape.id === 'b' ? '[extra]' : undefined; } });
   },
@@ -149,6 +150,7 @@ try {
   // Failure after mutating components must neither notify listeners nor leak stars.
   const events: DocumentEvent['kind'][] = [];
   const probe: ExtensionPlugin = {
+  manifest: {name: 'test-probe', contributes: {decorators:['event-probe'], attributes:['failed-label']}},
     activate(registrar) {
       registrar.registerTreeDecorator({
         name: 'event-probe', onDocumentEvent(event) { events.push(event.kind); }, decorate() { return undefined; },

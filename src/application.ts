@@ -5,14 +5,14 @@ import {GroupShape} from './domain/GroupShape.ts';
 import {SvgCodec} from './io/SvgCodec.ts';
 import {History,MutationCommand} from './commands/Command.ts';
 import type {Shape} from './domain/Shape.ts';
-import type {Command, ExtensionRegistrar, ExtensionPlugin, CommandContext} from './extensions/Contracts.ts';
+import type {Command, ExtensionRegistrar, ExtensionPlugin, CommandContext, PluginDefinition, PluginEnvironment} from './extensions/Contracts.ts';
 import {ExtensionHost} from './extensions/ExtensionHost.ts';
 import {BuiltinShapePlugin} from './extensions/BuiltinShapePlugin.ts';
 import {BuiltinSupportPlugin} from './extensions/BuiltinSupportPlugin.ts';
 import {applyAttribute} from './extensions/AttributeDispatcher.ts';
 import {renderTree} from './rendering/TreeRenderer.ts';
 
-export function createApplication(plugins: readonly ExtensionPlugin[] = []) {
+export function createApplication(plugins: readonly (ExtensionPlugin | PluginDefinition)[] = [], environment?: PluginEnvironment) {
 let doc:DocumentModel|undefined;
 const history=new History(); const extensions=new ExtensionHost(); let ioBlocked=false;
 const HELP=`init [w] [h]\nread <file.svg>\nsave [file.svg]\ncanvas [w] [h]\ncreate <type> <id> [params...] [in <containerId>]\ndelete <id>\nmove <id> <dx> <dy>\nscale <id> <factor>\nset <id> <attr> <value>\ngroup <newGid> <id1> <id2>...\nungroup <gid>\naddto <gid> <id>\nfront <id>\nback <id>\ntree [id]\nshow <id>\nundo\nredo\nhelp`;
@@ -55,11 +55,15 @@ function executeBuiltin(a:string[],context:CommandContext):string|undefined{
   if(cmd==='redo'){if(ioBlocked)throw new Error('redo not allowed after io command');history.redo(d);extensions.notifyDocument({kind:'changed',document:d});return 'redone';}
   throw new Error(`unknown command: ${cmd}`);
 }
-const commandPlugin={activate(registrar:ExtensionRegistrar){
+const commandPlugin={manifest:{name:'@svgframe/builtin-commands',contributes:{commands:HELP.split('\n').map(help=>help.split(' ')[0])}},activate(registrar:ExtensionRegistrar){
   for(const help of HELP.split('\n')){const name=help.split(' ')[0];const command:Command={name,help,execute(args,context){return executeBuiltin([name,...args],context);}};registrar.registerCommand(command);}
 }};
 extensions.activate(commandPlugin);
-for(const plugin of plugins)extensions.activate(plugin);
+function installPlugin(entry: ExtensionPlugin | PluginDefinition): void {
+  if ('plugin' in entry) extensions.activate(entry.plugin,entry.manifest,entry.options,environment);
+  else extensions.activate(entry,entry.manifest,undefined,environment);
+}
+for(const plugin of plugins)installPlugin(plugin);
 
 function execute(line:string):string|undefined{
   const {args,quoted}=tokenize(line);if(!args.length)return;
@@ -67,5 +71,5 @@ function execute(line:string):string|undefined{
   if(!command)throw new Error(`unknown command: ${args[0].toLowerCase()}`);
   return command.execute(args.slice(1), {getDocument:()=>doc,quotedArguments:quoted.slice(1)});
 }
-return {execute};
+return {execute,installPlugin,contributions:()=>extensions.contributions()};
 }

@@ -1,0 +1,73 @@
+init [w] [h]
+read <file.svg>
+save [file.svg]
+canvas [w] [h]
+create <type> <id> [params...] [in <containerId>]
+delete <id>
+move <id> <dx> <dy>
+scale <id> <factor>
+set <id> <attr> <value>
+group <newGid> <id1> <id2>...
+ungroup <gid>
+addto <gid> <id>
+front <id>
+back <id>
+tree [id]
+show <id>
+undo
+redo
+help
+stats                  count leaf shapes and containers
+dir                    list current working directory
+canvas 800x600 created
+g#flow created
+g#n1 created in g#flow
+g#n2 created in g#n1
+line#arrow created in g#flow
+g#n1 updated: fill="#f5a623"
+g#n1 updated: label="处理数据 v2"
+svg (800x600) *
+└── g#flow *
+    ├── g#n1 (box) *
+    │   ├── rect#n1-rect  x=120 y=100 w=160 h=60 fill=#f5a623 *
+    │   ├── text#n1-label  (140,135) "处理数据 v2" *
+    │   └── g#n2 (box) *
+    │       ├── rect#n2-rect  x=300 y=100 w=160 h=60 fill=white *
+    │       └── text#n2-label  (320,135) "in" *
+    └── line#arrow  (280,130) -> (520,130) stroke=black *
+undone
+svg (800x600) *
+└── g#flow *
+    ├── g#n1 (box) *
+    │   ├── rect#n1-rect  x=120 y=100 w=160 h=60 fill=#f5a623 *
+    │   ├── text#n1-label  (140,135) "开始" *
+    │   └── g#n2 (box) *
+    │       ├── rect#n2-rect  x=300 y=100 w=160 h=60 fill=white *
+    │       └── text#n2-label  (320,135) "in" *
+    └── line#arrow  (280,130) -> (520,130) stroke=black *
+redone
+g#n1 moved by (20,10)
+rect: 2  text: 2  line: 1  (total 5, containers 3)
+error: cannot remove required component: n1-rect
+error: cannot ungroup composite shape: n1
+saved to generated.svg (8 elements)
+svg (800x600)
+└── g#flow
+    ├── g#n1 (box)
+    │   ├── rect#n1-rect  x=140 y=110 w=160 h=60 fill=#f5a623
+    │   ├── text#n1-label  (160,145) "处理数据 v2"
+    │   └── g#n2 (box)
+    │       ├── rect#n2-rect  x=320 y=110 w=160 h=60 fill=white
+    │       └── text#n2-label  (340,145) "in"
+    └── line#arrow  (280,130) -> (520,130) stroke=black
+read generated.svg (8 elements)
+svg (800x600)
+└── g#flow
+    ├── g#n1 (box)
+    │   ├── rect#n1-rect  x=140 y=110 w=160 h=60 fill=#f5a623
+    │   ├── text#n1-label  (160,145) "处理数据 v2"
+    │   └── g#n2 (box)
+    │       ├── rect#n2-rect  x=320 y=110 w=160 h=60 fill=white
+    │       └── text#n2-label  (340,145) "in"
+    └── line#arrow  (280,130) -> (520,130) stroke=black
+rect: 2  text: 2  line: 1  (total 5, containers 3)

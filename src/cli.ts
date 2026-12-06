@@ -8,8 +8,9 @@ import { NodeDirectoryAdapter } from './plugins/dir/NodeDirectoryAdapter.ts';
 import { BoxPlugin } from './plugins/box/BoxPlugin.ts';
 import { BoxTypeLabelPlugin } from './plugins/tree-box-type/BoxTypeLabelPlugin.ts';
 import { ModifiedStarPlugin } from './plugins/tree-star/ModifiedStarPlugin.ts';
+import { loadCodePlugins, loadConfiguredPlugins, readCodeManifest } from './assembly/PluginLoader.ts';
 import type { DirectoryAccess } from './plugins/dir/DirectoryAccess.ts';
-import type { ExtensionPlugin } from './extensions/Contracts.ts';
+import type { ExtensionPlugin, PluginDefinition } from './extensions/Contracts.ts';
 
 export interface ApplicationOptions {
   stats?: boolean;
@@ -19,28 +20,48 @@ export interface ApplicationOptions {
   boxLabel?: boolean;
   directory?: DirectoryAccess;
   workingDirectory?: string;
+  report?: (message: string) => void;
 }
 
 export function createDefaultApplication(options: ApplicationOptions = {}) {
-  const plugins: ExtensionPlugin[] = [];
-  if (options.stats !== false) plugins.push(new StatsPlugin());
-  if (options.dir !== false) plugins.push(new DirPlugin(options.directory ?? new NodeDirectoryAdapter(), options.workingDirectory ?? process.cwd()));
-  if (options.box !== false) plugins.push(new BoxPlugin());
-  if (options.boxLabel !== false) plugins.push(new BoxTypeLabelPlugin());
-  if (options.treeStar !== false) plugins.push(new ModifiedStarPlugin());
-  return createApplication(plugins);
+  const definitions: PluginDefinition[] = [];
+  const add = (plugin: ExtensionPlugin, manifestPath: string) => {
+    definitions.push({ plugin, manifest: readCodeManifest(new URL(manifestPath, import.meta.url)) });
+  };
+  if (options.stats !== false) add(new StatsPlugin(), './plugins/stats/package.json');
+  if (options.dir !== false) add(new DirPlugin(options.directory ?? new NodeDirectoryAdapter(), options.workingDirectory), './plugins/dir/package.json');
+  if (options.box !== false) add(new BoxPlugin(), './plugins/box/package.json');
+  if (options.boxLabel !== false) add(new BoxTypeLabelPlugin(), './plugins/tree-box-type/package.json');
+  if (options.treeStar !== false) add(new ModifiedStarPlugin(), './plugins/tree-star/package.json');
+  const app = createApplication([], { workingDirectory: options.workingDirectory ?? process.cwd() });
+  loadCodePlugins(definitions, app, options.report ?? console.log);
+  return app;
 }
 
-const application = createDefaultApplication();
-export const execute = application.execute;
+export async function createConfiguredApplication(configPath: string, options: Pick<ApplicationOptions, 'workingDirectory' | 'report'> = {}) {
+  const app = createApplication([], { workingDirectory: options.workingDirectory ?? process.cwd() });
+  await loadConfiguredPlugins(configPath, app, options.report ?? console.log);
+  return app;
+}
 
-function main(): void {
+let application: ReturnType<typeof createDefaultApplication> | undefined;
+export function execute(line: string): string | undefined {
+  application ??= createDefaultApplication();
+  return application.execute(line);
+}
+
+async function main(): Promise<void> {
   const flags = process.argv.slice(2);
+  const configIndex = flags.indexOf('--config');
+  if (configIndex >= 0) {
+    if (configIndex + 1 >= flags.length || flags[configIndex + 1].startsWith('--')) throw new Error('--config requires a file path');
+    if (flags.length !== 2) throw new Error('--config cannot be combined with plugin switches');
+  }
   const allowed = new Set(['--no-stats', '--no-dir', '--no-box', '--no-tree-star', '--no-box-label']);
-  for (const flag of flags) {
+  for (const flag of configIndex >= 0 ? [] : flags) {
     if (!allowed.has(flag)) throw new Error(`unknown option: ${flag}`);
   }
-  const app = createDefaultApplication({
+  const app = configIndex >= 0 ? await createConfiguredApplication(flags[configIndex + 1]) : createDefaultApplication({
     stats: !flags.includes('--no-stats'), dir: !flags.includes('--no-dir'), box: !flags.includes('--no-box'),
     treeStar: !flags.includes('--no-tree-star'), boxLabel: !flags.includes('--no-box-label'),
   });
@@ -62,5 +83,5 @@ function main(): void {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try { main(); } catch (error) { console.error(`error: ${(error as Error).message}`); process.exitCode = 1; }
+  main().catch(error => { console.error(`error: ${(error as Error).message}`); process.exitCode = 1; });
 }

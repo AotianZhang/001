@@ -12,6 +12,7 @@ export class BoxTypeLabelDecorator implements TreeDecorator {
 }
 
 export class BoxTypeLabelPlugin implements ExtensionPlugin {
+  readonly manifest = { name: '@svgframe/plugin-tree-box-type', contributes: { decorators: ['box-type-label'] } };
   activate(registrar: ExtensionRegistrar): void {
     registrar.registerTreeDecorator(new BoxTypeLabelDecorator());
   }

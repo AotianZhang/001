@@ -1,0 +1,99 @@
+init [w] [h]
+read <file.svg>
+save [file.svg]
+canvas [w] [h]
+create <type> <id> [params...] [in <containerId>]
+delete <id>
+move <id> <dx> <dy>
+scale <id> <factor>
+set <id> <attr> <value>
+group <newGid> <id1> <id2>...
+ungroup <gid>
+addto <gid> <id>
+front <id>
+back <id>
+tree [id]
+show <id>
+undo
+redo
+help
+canvas 400x200 created
+canvas 400x200
+g#outer created
+g#inner created in g#outer
+rect#r created in g#inner
+circle#c created in g#inner
+ellipse#e created
+line#l created
+text#t created in g#outer
+svg (400x200)
+├── g#outer
+│   ├── g#inner
+│   │   ├── rect#r  x=1 y=2 w=30 h=40 fill=red
+│   │   └── circle#c  cx=10 cy=20 r=3 fill=blue
+│   └── text#t  (4,5) "hello world"
+├── ellipse#e  cx=10 cy=20 rx=3 ry=4
+└── line#l  (1,2) -> (3,4) stroke=black
+rect#r  x=1 y=2 w=30 h=40 fill=red parent=g#inner
+  x=1
+  y=2
+  width=30
+  height=40
+  fill=red
+g#inner moved by (5,6)
+g#inner scaled by 2
+rect#r updated: fill="green"
+text#t updated: text="changed"
+rect#r moved to front
+rect#r moved to back
+g#pair created with 2 children
+└── g#inner
+    └── g#pair
+        ├── rect#r  x=12 y=16 w=60 h=80 fill=green
+        └── circle#c  cx=30 cy=52 r=6 fill=blue
+g#pair ungrouped
+circle#c moved to g#outer
+ellipse#e deleted
+undone
+redone
+saved to generated.svg (6 elements)
+error: undo not allowed after io command
+read generated.svg (6 elements)
+svg (400x200)
+├── g#outer
+│   ├── g#inner
+│   │   └── rect#r  x=12 y=16 w=60 h=80 fill=green
+│   ├── text#t  (4,5) "changed"
+│   └── circle#c  cx=30 cy=52 r=6 fill=blue
+└── line#l  (1,2) -> (3,4) stroke=black
+text#t  (4,5) "changed" parent=g#outer
+  x=4
+  y=5
+error: id already exists: r
+error: unknown attribute: unknown
+svg (400x200)
+├── g#outer
+│   ├── g#inner
+│   │   └── rect#r  x=12 y=16 w=60 h=80 fill=green
+│   ├── text#t  (4,5) "changed"
+│   └── circle#c  cx=30 cy=52 r=6 fill=blue
+└── line#l  (1,2) -> (3,4) stroke=black
+init [w] [h]
+read <file.svg>
+save [file.svg]
+canvas [w] [h]
+create <type> <id> [params...] [in <containerId>]
+delete <id>
+move <id> <dx> <dy>
+scale <id> <factor>
+set <id> <attr> <value>
+group <newGid> <id1> <id2>...
+ungroup <gid>
+addto <gid> <id>
+front <id>
+back <id>
+tree [id]
+show <id>
+undo
+redo
+help

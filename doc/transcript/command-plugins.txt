@@ -1,0 +1,17 @@
+# Fixed directory session; dir must work without a document.
+dir
+stats
+help
+read seed.svg
+dir
+stats
+move seed 5 6
+stats
+dir
+undo
+tree
+redo
+tree
+dir extra
+stats extra
+dir

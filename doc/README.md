@@ -122,6 +122,49 @@ npm run check:tree-boundary
 
 框架准备先完成通用文档事件、根标签调用与树渲染抽取，再新增插件；不能把整轮框架准备改动称为零改动。check:tree-boundary 比较准备后的源码哈希，本轮新增标签期间 28 个已有源码文件保持不变；它是阶段四工作区证据，不代替 Git 提交验收，后续合法改动这些文件时该检查会失效。详细语义与限制见 [ADR 004](adr/004-tree-label-state.md)、[阶段四报告](stage-four-report.md)。
 
+## 配置装配与原子激活（阶段五）
+
+默认启动仍使用代码装配；--config 切换到配置数组指定的可选插件集合。两者读同一份 package.json 清单并最终调用 Application.installPlugin → ExtensionHost.activate，使用同一暂存注册、接口检查、集合比对和提交路径。
+
+```powershell
+. ..\.tools\activate.ps1
+npm run cli
+npm run cli -- --config plugins.config.json
+npm run test:loader
+npm run test:assembly
+npm run demo:assembly
+```
+
+根目录 plugins.config.json 已列出 stats、dir、box、box-type-label、modified-star，与默认代码装配的集合及顺序一致。
+
+```json
+{
+  "plugins": [
+    { "module": "./src/plugins/stats" },
+    { "module": "./src/plugins/dir" },
+    { "module": "./src/plugins/box" },
+    { "module": "./src/plugins/tree-box-type" },
+    { "module": "./src/plugins/tree-star" },
+    { "module": "@example/optional-plugin", "enabled": false, "options": { "fill": "#f5a623" } }
+  ]
+}
+```
+
+- 相对 module 以配置文件目录为基准；目录使用 package.json.main；绝对路径与包名/包子路径也支持。包解析遵守 Node ESM import 条件，支持仅 import 的 exports。
+- options 作为第二个参数原样传给插件实例的 activate；第三个参数环境提供 CLI 工作目录。dir 使用同一 DirCommand 与 DirectoryAccess，工作目录不随配置位置或 read/save 改变。
+- enabled=false 完全跳过；整份配置先校验，格式错误时只保留 Phase 1 内置能力并输出 error: invalid plugin config；--config 不与 --no-* 混用。
+- 插件须默认导出带同步 activate 方法的实例；package.json.contributes 使用 shapes/commands/decorators/attributes 四类名称列表，缺省为空。
+- 插件先注册到暂存表，成功返回且声明一致后才整体生效。重名、清单不符和抛错会丢弃整批注册，保留此前成功插件并继续后续加载；注册器激活结束后关闭。
+- 错误格式：error: plugin not found: <module>；error: plugin has no default export: <module>；error: plugin manifest mismatch: <name> (declared: …, registered: …)；error: plugin failed to activate: <name> (<reason>)；error: duplicate registration: <category>/<name>。
+
+加载器位于 src/assembly，不导入具体插件，不含插件名映射。纯内置能力由 createApplication() 提供；图形、命令及默认支持的代码装配也声明 manifest。直接调用插件 activate 只用于独立插件单元测试，生产装配一律经过宿主事务。
+
+新增 import-meta-resolve 运行依赖用于按配置目录执行标准 ESM 包解析；npm install 已生成锁文件。没有新增系统环境要求。
+
+三组固定会话（基础、box、新增命令）都在相同临时目录、初始文件、插件集合/顺序/options 下通过 CLI 子进程运行，结果逐字节一致。dir 的日志写入工作目录之外；记录位于 doc/evidence/assembly-parity.json，成对输出为 assembly-*-code.txt 与 assembly-*-config.txt。Phase 1 官方原始文档未提供，当前会话不冒称原文 §6/§6.1 全覆盖。
+
+详细契约见 [激活事务 ADR](adr/005-plugin-activation.md)、[模块解析 ADR](adr/006-plugin-module-resolution.md) 和 [阶段五报告](stage-five-report.md)。
+
 ## 当前模块划分
 
 ```plantuml
@@ -132,6 +175,8 @@ npm run check:tree-boundary
 [CLI] --> [NodeDirectoryAdapter]
 [CLI] --> [ModifiedStarPlugin]
 [CLI] --> [BoxTypeLabelPlugin]
+[CLI] --> [PluginLoader]
+[PluginLoader] --> [Extension Contracts]
 [Application] --> [ExtensionHost]
 [Application] --> [SvgCodec]
 [Application] --> [TreeRenderer]
@@ -158,6 +203,7 @@ npm run check:tree-boundary
 - `src/cli.ts`：REPL、可选命令插件的组合根、启动开关与统一错误输出。
 - `src/plugins`：独立命令插件与目录访问适配器。
 - `src/rendering`：只按 TreeDecorator 契约追加标签的通用树渲染器。
+- `src/assembly`：通用配置读取、ESM 模块解析、诊断与代码装配辅助，不导入具体插件。
 
 ## 设计模式的选择
 

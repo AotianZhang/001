@@ -1,0 +1,27 @@
+{
+  "sessions": [
+    {
+      "session": "baseline",
+      "input": "cli-1.txt",
+      "bytes": 2334,
+      "sha256": "0200936301dcbeb40e52a3bc9aaa041aa7bf6c74991f4824e4ff04f86612ee58",
+      "identical": true
+    },
+    {
+      "session": "box",
+      "input": "box-assembly.txt",
+      "bytes": 2547,
+      "sha256": "ebc3e41cdfed7145632193d393d1c3d1a0ab1e91a964d5f471d0babc7e81bd14",
+      "identical": true
+    },
+    {
+      "session": "commands",
+      "input": "command-plugins.txt",
+      "bytes": 960,
+      "sha256": "6cef38bbc6420133080076c7ea59f42938233680d65af63085ec52d44e485dd8",
+      "identical": true
+    }
+  ],
+  "configFailureContinuesStartup": true,
+  "logsOutsideFixedDirectory": true
+}

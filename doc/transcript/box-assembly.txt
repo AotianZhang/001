@@ -1,0 +1,22 @@
+# Supplemental box regression for both assembly modes.
+help
+init 800 600
+create g flow
+create box n1 120 100 160 60 "开始" in flow
+create box n2 300 100 160 60 "in" in n1
+create line arrow 280 130 520 130 black in flow
+set n1 fill #f5a623
+set n1 label "处理数据 v2"
+tree
+undo
+tree
+redo
+move n1 20 10
+stats
+delete n1-rect
+ungroup n1
+save generated.svg
+tree
+read generated.svg
+tree
+stats

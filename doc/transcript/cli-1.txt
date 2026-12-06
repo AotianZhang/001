@@ -1,0 +1,35 @@
+# Supplemental baseline regression, not the missing original Phase 1 assignment transcript.
+help
+init 400 200
+canvas
+create g outer
+create g inner in outer
+create rect r 1 2 30 40 red in inner
+create circle c 10 20 3 blue in inner
+create ellipse e 10 20 3 4
+create line l 1 2 3 4 black
+create text t 4 5 "hello world" in outer
+tree
+show r
+move inner 5 6
+scale inner 2
+set r fill green
+set t text "changed"
+front r
+back r
+group pair c r
+tree inner
+ungroup pair
+addto outer c
+delete e
+undo
+redo
+save generated.svg
+undo
+read generated.svg
+tree
+show t
+create rect r 1 2 3 4
+set r unknown value
+tree
+help

@@ -15,6 +15,12 @@ class DefaultTreeDecorator implements TreeDecorator {
 }
 
 export class BuiltinSupportPlugin implements ExtensionPlugin {
+  get manifest() {
+    return { name: '@svgframe/builtin-support', contributes: {
+      attributes: ['shape-default-attributes'], decorators: ['default-tree-decoration'],
+      commands: this.commands.map(command => command.name),
+    } };
+  }
   constructor(private readonly commands: readonly Command[]) {}
 
   activate(registrar: Parameters<ExtensionPlugin['activate']>[0]): void {

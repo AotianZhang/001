@@ -55,5 +55,21 @@ export interface ExtensionRegistrar {
 }
 
 export interface ExtensionPlugin {
-  activate(registrar: ExtensionRegistrar): void;
+  readonly manifest?: PluginManifest;
+  activate(registrar: ExtensionRegistrar, options?: unknown, environment?: PluginEnvironment): void;
+}
+
+export type ExtensionCategory = 'shapes' | 'commands' | 'decorators' | 'attributes';
+export type Contributions = Record<ExtensionCategory, readonly string[]>;
+export interface PluginManifest {
+  readonly name: string;
+  readonly contributes?: Partial<Contributions>;
+}
+export interface PluginEnvironment {
+  readonly workingDirectory: string;
+}
+export interface PluginDefinition {
+  readonly plugin: ExtensionPlugin;
+  readonly manifest: PluginManifest;
+  readonly options?: unknown;
 }

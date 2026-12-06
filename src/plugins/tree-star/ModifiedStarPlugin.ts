@@ -41,6 +41,7 @@ export class ModifiedStarDecorator implements TreeDecorator {
 }
 
 export class ModifiedStarPlugin implements ExtensionPlugin {
+  readonly manifest = { name: '@svgframe/plugin-tree-star', contributes: { decorators: ['modified-star'] } };
   activate(registrar: ExtensionRegistrar): void {
     // A plugin object can be reused across sessions; state belongs to each registration.
     registrar.registerTreeDecorator(new ModifiedStarDecorator());

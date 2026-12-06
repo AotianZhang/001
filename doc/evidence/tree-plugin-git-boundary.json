@@ -1,0 +1,13 @@
+{
+  "before": "d4139f5f093aa0cc3c3a6a5e9361c6c081ad0ef5",
+  "after": "a3d4cc6cd5ad504f90bf79d084b619a7489291af",
+  "checkedPreparedFiles": 28,
+  "changedPreparedFiles": [],
+  "allowedNewPluginDirectories": [
+    "src/plugins/tree-star/",
+    "src/plugins/tree-box-type/"
+  ],
+  "excludedCompositionRoot": "src/cli.ts",
+  "result": "passed",
+  "scope": "Actual Git commit boundary of stage-four tree plugin integration; independent of later working-tree changes."
+}

@@ -52,6 +52,7 @@ const providers: ShapeProvider[] = [
 ];
 
 export class BuiltinShapePlugin implements ExtensionPlugin {
+  readonly manifest = { name: '@svgframe/builtin-shapes', contributes: { shapes: ['rect', 'circle', 'ellipse', 'line', 'text', 'g'] } };
   activate(registrar: Parameters<ExtensionPlugin['activate']>[0]): void {
     for (const provider of providers) registrar.registerShape(provider);
   }

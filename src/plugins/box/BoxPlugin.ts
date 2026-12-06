@@ -42,6 +42,7 @@ export class BoxAttributeHandler implements AttributeHandler {
 }
 
 export class BoxPlugin implements ExtensionPlugin {
+  readonly manifest = { name: '@svgframe/plugin-shape-box', contributes: { shapes: ['box'], attributes: ['box-attributes'] } };
   activate(registrar: ExtensionRegistrar): void {
     registrar.registerShape(new BoxProvider());
     registrar.registerAttributeHandler(new BoxAttributeHandler());

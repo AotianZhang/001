@@ -31,7 +31,10 @@ export class StatsCommand implements Command {
 }
 
 export class StatsPlugin implements ExtensionPlugin {
+  readonly manifest = { name: '@svgframe/plugin-stats', contributes: { commands: ['stats'] } };
   activate(registrar: Parameters<ExtensionPlugin['activate']>[0]): void {
     registrar.registerCommand(new StatsCommand());
   }
 }
+
+export default new StatsPlugin();

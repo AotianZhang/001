@@ -82,6 +82,7 @@ assert.throws(() => literalTitle.execute('create box invalid 0 0 -1 10 "title"')
 
 // A handler may modify several components; the outer mutation is the undo unit.
 const compound: ExtensionPlugin = {
+  manifest: {name: 'test-compound', contributes: {attributes:['compound']}},
   activate(registrar) {
     registrar.registerAttributeHandler({
       name: 'compound',
@@ -115,6 +116,7 @@ transactional.execute('undo');
 assert.equal(transactional.execute('tree'), 'svg (800x600)');
 
 const conflict: ExtensionPlugin = {
+  manifest: {name: 'test-conflict', contributes: {attributes:['conflicting-label']}},
   activate(registrar) {
     registrar.registerAttributeHandler({ name: 'conflicting-label', handles: (shape, attr) => shape instanceof BoxShape && attr === 'label', apply() { assert.fail('must reject before apply'); } });
   }

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "cli": "node --experimental-transform-types src/cli.ts",
-    "test": "node --experimental-transform-types tests/smoke.test.ts && node --experimental-transform-types tests/extensions.test.ts && node --experimental-transform-types tests/stats.test.ts && node --experimental-transform-types tests/dir.test.ts && node --experimental-transform-types tests/command-plugins.test.ts && node --experimental-transform-types tests/box.test.ts && node --experimental-transform-types tests/box-integration.test.ts && node --experimental-transform-types tests/tree-star.test.ts && node --experimental-transform-types tests/tree-box-type.test.ts && node --experimental-transform-types tests/tree-labels-integration.test.ts",
+    "test": "node --experimental-transform-types tests/smoke.test.ts && node --experimental-transform-types tests/extensions.test.ts && node --experimental-transform-types tests/stats.test.ts && node --experimental-transform-types tests/dir.test.ts && node --experimental-transform-types tests/command-plugins.test.ts && node --experimental-transform-types tests/box.test.ts && node --experimental-transform-types tests/box-integration.test.ts && node --experimental-transform-types tests/tree-star.test.ts && node --experimental-transform-types tests/tree-box-type.test.ts && node --experimental-transform-types tests/tree-labels-integration.test.ts && node --experimental-transform-types tests/plugin-activation.test.ts && node --experimental-transform-types tests/plugin-loader.test.ts && node --experimental-transform-types tests/assembly-parity.test.ts",
     "test:box": "node --experimental-transform-types tests/box.test.ts && node --experimental-transform-types tests/box-integration.test.ts",
     "test:stats": "node --experimental-transform-types tests/stats.test.ts",
     "test:dir": "node --experimental-transform-types tests/dir.test.ts",
@@ -13,9 +13,13 @@
     "test:compatibility": "node --experimental-transform-types tests/compatibility.test.ts",
     "test:tree": "node --experimental-transform-types tests/tree-star.test.ts && node --experimental-transform-types tests/tree-box-type.test.ts && node --experimental-transform-types tests/tree-labels-integration.test.ts",
     "check:tree-boundary": "node --experimental-transform-types scripts/verify-tree-plugin-boundary.ts",
-    "demo:tree": "node --experimental-transform-types scripts/replay-tree-demo.ts"
+    "demo:tree": "node --experimental-transform-types scripts/replay-tree-demo.ts",
+    "test:loader": "node --experimental-transform-types tests/plugin-activation.test.ts && node --experimental-transform-types tests/plugin-loader.test.ts",
+    "test:assembly": "node --experimental-transform-types tests/assembly-parity.test.ts",
+    "demo:assembly": "node --experimental-transform-types tests/assembly-parity.test.ts --write-evidence"
   },
   "dependencies": {
+    "import-meta-resolve": "^4.2.0",
     "saxes": "^6.0.0"
   },
   "devDependencies": {

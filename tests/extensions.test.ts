@@ -23,6 +23,7 @@ host.registerShape({
 assert.equal(factory.create('diamond', 'd1', ['7', '8']).summary(), 'rect#d1  x=7 y=8 w=1 h=1');
 
 const commandPlugin: ExtensionPlugin = {
+  manifest: {name: 'test-command', contributes: {commands:['probe'], decorators:['test-marker'], attributes:['test-fill']}},
   activate(registrar) {
     registrar.registerCommand({ name: 'probe', help: 'probe command', execute: args => args.join(':') });
     registrar.registerTreeDecorator({ name: 'test-marker', decorate: shape => shape.id === 'r1' ? '[test]' : undefined });
@@ -46,7 +47,7 @@ registeredHandler.apply(rectangle, 'fill', 'blue');
 assert.equal(rectangle.getAttr('fill'), 'test-blue');
 assert.equal(host.treeDecorators()[0].decorate(rectangle, document), '[test]');
 
-assert.throws(() => host.registerCommand({ name: 'probe', help: '', execute: () => '' }), /duplicate registration: command\/probe/);
-assert.throws(() => host.registerShape(host.shape('rect')!), /duplicate registration: shape\/rect/);
+assert.throws(() => host.registerCommand({ name: 'probe', help: '', execute: () => '' }), /duplicate registration: commands\/probe/);
+assert.throws(() => host.registerShape(host.shape('rect')!), /duplicate registration: shapes\/rect/);
 
 console.log('extension tests passed');

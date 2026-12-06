@@ -1,42 +1,26 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const manifest = JSON.parse(readFileSync(join(root, 'doc/evidence/tree-framework-prepared.json'), 'utf8')) as {
-  files: { path: string; sha256: string }[];
-};
-assert.ok(manifest.files.length > 0, 'the prepared framework manifest must not be empty');
-const allowedAdditions = ['src/plugins/tree-star/', 'src/plugins/tree-box-type/'];
-const known = new Set(manifest.files.map(entry => entry.path));
-const sha256 = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
-const changed = manifest.files.filter(entry => sha256(join(root, entry.path)) !== entry.sha256).map(entry => entry.path);
-const sourceFiles: string[] = [];
-function walk(directory: string): void {
-  for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) walk(path);
-    else if (entry.isFile()) sourceFiles.push(relative(root, path).replaceAll('\\', '/'));
-  }
+const before = 'd4139f5f093aa0cc3c3a6a5e9361c6c081ad0ef5';
+const after = 'a3d4cc6cd5ad504f90bf79d084b619a7489291af';
+const git = (args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+const oldFiles = git(['ls-tree', '-r', '--name-only', before, '--', 'src']).split('\n').filter(path => path !== 'src/cli.ts');
+assert.ok(oldFiles.length > 0);
+for (const path of oldFiles) {
+  assert.equal(git(['rev-parse', `${before}:${path}`]), git(['rev-parse', `${after}:${path}`]), `changed existing source: ${path}`);
 }
-walk(join(root, 'src'));
-const unexpected = sourceFiles.filter(path => path !== 'src/cli.ts'
-  && !known.has(path) && !allowedAdditions.some(directory => path.startsWith(directory)));
-assert.deepEqual(changed, [], 'core, renderer, and existing plugins changed after framework preparation');
-assert.deepEqual(unexpected, [], 'unexpected runtime additions outside the new label packages');
-for (const directory of allowedAdditions) assert.ok(sourceFiles.some(path => path.startsWith(directory)), `missing plugin directory: ${directory}`);
+const changes = git(['diff', '--name-only', before, after, '--', 'src']).split('\n');
+const newDirectories = ['src/plugins/tree-star/', 'src/plugins/tree-box-type/'];
+for (const path of changes) assert.ok(path === 'src/cli.ts' || newDirectories.some(directory => path.startsWith(directory)), `unexpected runtime change: ${path}`);
+for (const directory of newDirectories) assert.ok(git(['ls-tree', '-r', '--name-only', after, '--', directory]).length > 0, `missing plugin: ${directory}`);
 const report = {
-  checkedPreparedFiles: manifest.files.length,
-  changedPreparedFiles: changed,
-  unexpectedRuntimeFiles: unexpected,
-  allowedNewPluginDirectories: allowedAdditions,
-  excludedCompositionRoot: 'src/cli.ts',
-  result: 'passed',
-  scope: 'Working-tree hash comparison after stage-four framework preparation; not Git commit-boundary proof.',
+  before, after, checkedPreparedFiles: oldFiles.length, changedPreparedFiles: [],
+  allowedNewPluginDirectories: newDirectories, excludedCompositionRoot: 'src/cli.ts', result: 'passed',
+  scope: 'Actual Git commit boundary of stage-four tree plugin integration; independent of later working-tree changes.',
 };
-if (process.argv.includes('--write-evidence')) {
-  writeFileSync(join(root, 'doc/evidence/tree-plugin-boundary-result.json'), JSON.stringify(report, null, 2) + '\n');
-}
+if (process.argv.includes('--write-evidence')) writeFileSync(join(root, 'doc/evidence/tree-plugin-git-boundary.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report, null, 2));

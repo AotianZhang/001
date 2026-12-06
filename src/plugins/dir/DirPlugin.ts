@@ -1,5 +1,7 @@
 import type { Command, CommandContext, ExtensionPlugin } from '../../extensions/Contracts.ts';
 import type { DirectoryAccess, DirectoryEntry } from './DirectoryAccess.ts';
+import { NodeDirectoryAdapter } from './NodeDirectoryAdapter.ts';
+import type { PluginEnvironment } from '../../extensions/Contracts.ts';
 
 function compareNames(left: DirectoryEntry, right: DirectoryEntry): number {
   return left.name < right.name ? -1 : left.name > right.name ? 1 : 0;
@@ -31,9 +33,12 @@ export class DirCommand implements Command {
 }
 
 export class DirPlugin implements ExtensionPlugin {
-  constructor(private readonly directory: DirectoryAccess, private readonly workingDirectory: string) {}
+  readonly manifest = { name: '@svgframe/plugin-dir', contributes: { commands: ['dir'] } };
+  constructor(private readonly directory: DirectoryAccess = new NodeDirectoryAdapter(), private readonly workingDirectory?: string) {}
 
-  activate(registrar: Parameters<ExtensionPlugin['activate']>[0]): void {
-    registrar.registerCommand(new DirCommand(this.directory, this.workingDirectory));
+  activate(registrar: Parameters<ExtensionPlugin['activate']>[0], _options?: unknown, environment?: PluginEnvironment): void {
+    registrar.registerCommand(new DirCommand(this.directory, this.workingDirectory ?? environment?.workingDirectory ?? process.cwd()));
   }
 }
+
+export default new DirPlugin();
