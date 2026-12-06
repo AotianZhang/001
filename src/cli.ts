@@ -8,6 +8,7 @@ import { NodeDirectoryAdapter } from './plugins/dir/NodeDirectoryAdapter.ts';
 import { BoxPlugin } from './plugins/box/BoxPlugin.ts';
 import { BoxTypeLabelPlugin } from './plugins/tree-box-type/BoxTypeLabelPlugin.ts';
 import { ModifiedStarPlugin } from './plugins/tree-star/ModifiedStarPlugin.ts';
+import { DemoNotePlugin } from './plugins/demo-note/DemoNotePlugin.ts';
 import { loadCodePlugins, loadConfiguredPlugins, readCodeManifest } from './assembly/PluginLoader.ts';
 import type { DirectoryAccess } from './plugins/dir/DirectoryAccess.ts';
 import type { ExtensionPlugin, PluginDefinition } from './extensions/Contracts.ts';
@@ -33,6 +34,7 @@ export function createDefaultApplication(options: ApplicationOptions = {}) {
   if (options.box !== false) add(new BoxPlugin(), './plugins/box/package.json');
   if (options.boxLabel !== false) add(new BoxTypeLabelPlugin(), './plugins/tree-box-type/package.json');
   if (options.treeStar !== false) add(new ModifiedStarPlugin(), './plugins/tree-star/package.json');
+  add(new DemoNotePlugin(), './plugins/demo-note/package.json');
   const app = createApplication([], { workingDirectory: options.workingDirectory ?? process.cwd() });
   loadCodePlugins(definitions, app, options.report ?? console.log);
   return app;
