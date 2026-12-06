@@ -2,7 +2,7 @@
 
 生成命令：npm run metrics -- --target HEAD。只读取 Git 对象，不读取未提交源码。
 
-基线 final：aa325dd1d0d886a978c2de7317c2ef41adf6d04a；目标源码：eb9a1ae793745e496888ec03aa2fc2628cddb55a。最终 p2 的源码指纹可用 npm run metrics -- --target p2 --verify 校验。
+基线 final：aa325dd1d0d886a978c2de7317c2ef41adf6d04a；目标源码：fb8d7734c4c0102bfafed3a11d16b373f27e8241。最终 p2 的源码指纹可用 npm run metrics -- --target p2 --verify 校验。
 
 | Category | final files | p2 files | final lines | p2 lines | final CC | p2 CC |
 |---|---:|---:|---:|---:|---:|---:|

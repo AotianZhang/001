@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "eb9a1ae793745e496888ec03aa2fc2628cddb55a",
+  "sourceCommit": "fb8d7734c4c0102bfafed3a11d16b373f27e8241",
   "method": "TypeScript AST: implemented function base 1 + if/loops/case/catch/ternary/&&/||/?? decisions; physical source lines excluding terminal newline; dependencies/tests/build outputs excluded.",
   "categoryRule": "kernel=domain/io/registry/contracts/rendering/history; assembly=cli/application/assembly; plugins=plugins and Builtin*; VSCode and DSH separately.",
   "baseline": {
@@ -186,7 +186,7 @@
   },
   "target": {
     "ref": "HEAD",
-    "commit": "eb9a1ae793745e496888ec03aa2fc2628cddb55a",
+    "commit": "fb8d7734c4c0102bfafed3a11d16b373f27e8241",
     "files": [
       {
         "path": "dsh-plugin/src/evidence.ts",
@@ -445,7 +445,7 @@
         "path": "src/plugins/box/BoxPlugin.ts",
         "category": "plugins",
         "responsibility": "Independent box extension implementation",
-        "blob": "9bc5e33d4446837170fe81df083a061b11073b91",
+        "blob": "403beb8c175ea0212922539aabe98885406464a6",
         "lines": 52,
         "nonblankLines": 43,
         "functions": 8,
@@ -595,7 +595,7 @@
       "lines": 1148,
       "cyclomatic": 672
     },
-    "sourceFingerprint": "90f970f6bdfc5660553fb95d4f205d7ab4db0efd8a080aae720a54feb0763053"
+    "sourceFingerprint": "b5a510e313546f357ad6a51d2d21a2d04d744e19d7f0ca52764f36c338d154f1"
   },
   "cliDelta": {
     "files": 17,
