@@ -6,6 +6,10 @@ export abstract class Shape {
   private parentShape: Shape | null = null;
   protected styles: Attrs = {};
   protected constructor(public readonly type: ShapeType, public readonly id: string, styles: Attrs = {}) { this.styles = {...styles}; }
+  get commandType(): ShapeType { return this.type; }
+  creationFeedback(parentId?: string): string {
+    return parentId ? `${this.commandType}#${this.id} created in g#${parentId}` : `${this.commandType}#${this.id} created`;
+  }
   get parent(): Shape | null { return this.parentShape; }
   setParent(parent: Shape | null): void { this.parentShape = parent; }
   getAttr(name: string): string | undefined { return this.getAttributes()[name]; }

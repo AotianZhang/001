@@ -4,6 +4,8 @@ import { TextShape } from '../../domain/TextShape.ts';
 import type { Attrs, Shape } from '../../domain/Shape.ts';
 
 export class BoxShape extends GroupShape {
+  override get commandType(): string { return 'box'; }
+
   constructor(id: string, children: readonly Shape[], styles: Attrs = {}) {
     super(id, styles, 'box');
     const body = children.find(child => child.id === `${id}-rect`);

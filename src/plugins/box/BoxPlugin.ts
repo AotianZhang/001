@@ -11,6 +11,11 @@ export class BoxProvider implements ShapeProvider {
 
   matches(data: ShapeData): boolean { return data.attributes['data-kind'] === 'box'; }
 
+  creationFeedback(shape: Shape, parentId?: string): string {
+    const placement = parentId ? ` in g#${parentId}` : '';
+    return `box#${shape.id} created (g#${shape.id} + rect#${shape.id}-rect + text#${shape.id}-label)${placement}`;
+  }
+
   create(id: string, args: string[]): BoxShape {
     if (args.length !== 5) throw new Error('invalid parameters for box');
     const [x, y, width, height] = ['x', 'y', 'width', 'height'].map((name, index) => numberValue(name, args[index]));
@@ -38,6 +43,13 @@ export class BoxAttributeHandler implements AttributeHandler {
     if (attribute === 'fill') shape.setFill(value);
     else if (attribute === 'label') shape.setLabel(value);
     else throw new Error(`unknown attribute: ${attribute}`);
+  }
+
+  feedback(shape: Shape, attribute: string, value: string): string | undefined {
+    if (!(shape instanceof BoxShape)) return undefined;
+    if (attribute === 'fill') return `box#${shape.id} fill propagated to ${shape.id}-rect`;
+    if (attribute === 'label') return `box#${shape.id} label updated: "${value}"`;
+    return undefined;
   }
 }
 

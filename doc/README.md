@@ -1,6 +1,6 @@
 # 架构方案
 
-最终验收入口：[完成与验收清单](evidence/acceptance-checklist.md)、[VSCode 真实截图](images/README.md)、[官方会话回放](evidence/official-sessions.md)、[最终报告](final-report.md)。运行 `npm run verify` 检查 CLI、真实 VSCode Extension Host、DSH 注册生命周期、截图哈希及 45 条原文命令。原文已取得并存档；17 处反馈/排版差异逐项披露，不冒称与题目逐字一致。
+最终验收入口：[完成与验收清单](evidence/acceptance-checklist.md)、[VSCode 真实截图](images/README.md)、[官方会话回放](evidence/official-sessions.md)、[最终报告](final-report.md)。运行 `npm run verify` 检查 CLI、真实 VSCode Extension Host、DSH 注册生命周期、截图哈希及 45 条原文命令。box 插件的 5 处反馈差异已修正；剩余 12 处文案/排版差异因 Phase 1 输出兼容要求而保留，并逐项披露。
 
 ## Phase 2 扩展框架（阶段一）
 
@@ -14,6 +14,8 @@
 | 属性语义 | `AttributeHandler` | `application.ts` 的 `executeBuiltin/set` | 默认属性 fallback 调用 `Shape.setAttribute` | 无专用处理器时沿用 Phase 1 属性规则 |
 
 各注册表以稳定名称索引；空名称和重复名称会在注册时抛出错误。`AttributeHandler` 专用处理器必须唯一命中；多个处理器同时命中时命令失败并由 `MutationCommand` 恢复文档快照。默认属性处理器标记为 fallback，不与专用处理器竞争。
+
+`ShapeProvider.creationFeedback` 与 `AttributeHandler.feedback` 是可选显示钩子；不实现时宿主保留既有通用回显。Box 插件用它们显示组合模板和 fill/label 的领域语义，并通过 `Shape.commandType` 让 box 移动回显 `box#id`；SVG 序列化和树摘要仍保持 `g#id`。这样专用插件反馈不必让宿主按插件名分支。
 
 当前完整契约的报错与回滚补充如下（前述阶段说明保留开发顺序）：
 

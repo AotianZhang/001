@@ -33,7 +33,7 @@ PlantUML 源文件为 architecture/phase1.puml 和 phase2.puml。CLI 指标位�
 | 新插件接入 Git 边界 | 两个演示分支及 assembly-branches.json；box/标签真实提交差异 |
 | VSCode file badge 和 Outline | 实现、纯解析测试、真实 Extension Host JSON 报告 |
 | VSCode 两张真实运行截图 | images/vscode-svg-badge.jpg 与 vscode-svg-outline.jpg；真实点击后定位第 3 行，回执 vscode-ui-acceptance.json |
-| Phase 1 原始 §6/§6.1 全文会话 | 原文已存档；19+14+12 条命令全部回放，状态通过，双装配 stdout/SVG 逐字节相同。17 处反馈/排版差异见 official-sessions.json/md |
+| Phase 1 原始 §6/§6.1 全文会话 | 原文已存档；19+14+12 条命令全部回放，状态通过，双装配 stdout/SVG 逐字节相同。box 反馈 5 处已修正；另 12 处差异见 official-sessions.json/md |
 | dsh 插件 | SDK 独立测试，以及交付 tgz 在真实 Cordis/ToolsService/SystemPrompt 的加载、执行、卸载与重载；dsh-runtime-tests.json。完整 Web/模型对话及市场发布未执行 |
 | 远程仓库与 p2 | 本轮推送最终提交并打 p2；最终回执记录实际 SHA |
 
@@ -59,7 +59,7 @@ npm run metrics -- --target p2 --verify 可检查交付指标对应 p2 的源文
 
 用户现已提供 `phase_cli_1 (3).md`，副本与来源说明存于 `doc/reference/`。§6 基础会话、§6.1 版本 A 和版本 B 共 45 条命令已通过领域状态检查；两种装配的真实 stdout 和保存 SVG 均逐字节一致。原文暴露的 box 默认填充颜色问题已仅在插件中修正为 #4a90d9。指标已按修正后的 Git 源码重新生成。
 
-与题目示例逐字输出仍有 17 处呈现差异，涉及沿用 final 的 undo/redo 和 move 反馈、通用 box 命令反馈、树列对齐与额外展示的 black stroke；逐项 expected/actual/reason 保存在 `doc/evidence/official-sessions.json`。强制错误文本和实际状态已核对，不能把当前结果描述成“与题目文字逐字一致”。详情见官方会话验收说明。
+官方回放发现的 box 插件创建、移动、属性反馈不够具体，现通过扩展反馈契约在 box 插件中修正，不影响非 box 类型的默认 CLI 输出。与题目示例逐字输出仍有 12 处差异：7 处基础会话、2 处版本 A、3 处版本 B，主要是兼容的 `undo`/`redo`、叶子 move 回显以及树形空格和显式 stroke 字段。改变这些会破坏 Phase 1 输出兼容性；逐项差异和验证范围记录在官方会话验收回执中。
 
 ## 限制
 

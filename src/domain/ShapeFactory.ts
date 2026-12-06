@@ -10,6 +10,11 @@ export class ShapeFactory {
     return provider.create(id, args);
   }
 
+  creationFeedback(type: string, shape: Shape, parentId?: string): string {
+    const provider = this.extensions.shape(type);
+    return provider?.creationFeedback?.(shape, parentId) ?? shape.creationFeedback(parentId);
+  }
+
   read(svgTag: string, data: ShapeData): Shape | undefined {
     const candidates = this.extensions.shapeProviders().filter(item => item.svgTag === svgTag);
     const matches = candidates.filter(item => item.matches?.(data));

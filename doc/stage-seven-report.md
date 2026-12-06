@@ -23,7 +23,7 @@ npm run verify 已实际运行：15 组测试通过；CLI/扩展的类型检查�
 
 DSH 交付 tgz 已在真实 Cordis Context、ToolsService、SystemPrompt 下通过加载、依赖等待、schema 注册、执行与渲染、只读检查、卸载自动撤销注册及重载。`npm run test:dsh:runtime` 与 `doc/evidence/dsh-runtime-tests.json` 可复现并核对安装包哈希。完整 Web/模型会话与市场发布未执行；后者在作业中属于建议项。
 
-原文已由用户提供并存档，新增 §6 基础、§6.1 版本 A 和版本 B 的全部 45 条命令回放；状态检查和 A/B 的 stdout/SVG 字节比较通过。基础及版本 A 的 execute 结果和保存 SVG 也与 final 一致。17 处样例反馈/排版差异继续明确披露，见 official-sessions.md/json，不冒称字面输出完全相同。
+原文已由用户提供并存档，新增 §6 基础、§6.1 版本 A 和版本 B 的全部 45 条命令回放；状态检查和 A/B 的 stdout/SVG 字节比较通过。基础及版本 A 的 execute 结果和保存 SVG 也与 final 一致。初次发现的 17 处差异中，box 插件反馈的 5 处已修正；其余 12 处涉及已冻结的 Phase 1 `undo`/`redo`、move 回显以及树渲染格式，变更会破坏基线兼容，故保留并逐项披露。
 
 最后验收证据、安装包与官方会话颜色修正通过普通提交交付，`p2` 指向包含这些材料的最终快照；只有 box 插件的生产源码发生一处颜色字面量变更，内核/加载器/渲染器与冻结的 final 基线均未修改。
 

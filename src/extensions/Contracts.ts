@@ -14,6 +14,7 @@ export interface ShapeProvider {
   /** Specialized readers override the generic SVG-tag provider when they match. */
   matches?(data: ShapeData): boolean;
   create(id: string, args: string[]): Shape;
+  creationFeedback?(shape: Shape, parentId?: string): string;
   read(data: ShapeData): Shape;
 }
 
@@ -45,6 +46,7 @@ export interface AttributeHandler {
   readonly fallback?: boolean;
   handles(shape: Shape, attribute: string): boolean;
   apply(shape: Shape, attribute: string, value: string): void;
+  feedback?(shape: Shape, attribute: string, value: string): string | undefined;
 }
 
 export interface ExtensionRegistrar {

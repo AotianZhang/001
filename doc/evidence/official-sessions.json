@@ -1,8 +1,8 @@
 {
-  "executedAt": "2026-12-06T09:02:32.583Z",
-  "sourceCommit": "fb8d7734c4c0102bfafed3a11d16b373f27e8241",
-  "sourceBaseCommit": "fb8d7734c4c0102bfafed3a11d16b373f27e8241",
-  "uncommittedProductionSources": false,
+  "executedAt": "2026-12-06T10:54:45.977Z",
+  "sourceCommit": null,
+  "sourceBaseCommit": "4cd4c624203a2cfd555cc493e3d1f831964596cc",
+  "uncommittedProductionSources": true,
   "assignment": {
     "path": "doc/reference/phase_cli_1.md",
     "sourceSha256Lf": "d8bbf9409a9596035f13ae809888c64e813ea76966b649911536da44eabc7f76"
@@ -104,45 +104,15 @@
       "finalExecuteByteIdentical": null,
       "semanticAssertions": "passed",
       "literalOfficialOutputIdentical": false,
-      "outputBytes": 651,
-      "outputSha256": "ea2f9e56eea65b4c26529493cd44050cb2d53e6c2924a726d79c4b62864112b9",
+      "outputBytes": 740,
+      "outputSha256": "2c7b6b43b4e3d17b5550d658ee1df2264e014604bbcc8eb302eb76788a433931",
       "savedSvgSha256": "d93358c5193efffd7fd5b0336d4591e96ea477cc9d8d4da641a1b1d4f6e549bb",
       "presentationDifferences": [
-        {
-          "command": "create box n1 120 100 160 60 \"开始\"",
-          "expected": "box#n1 created (g#n1 + rect#n1-rect + text#n1-label)",
-          "actual": "g#n1 created",
-          "reason": "Generic host feedback uses the SVG type g; box template and attribute effects are separately asserted."
-        },
-        {
-          "command": "create box n2 520 100 160 60 \"处理数据\"",
-          "expected": "box#n2 created (g#n2 + rect#n2-rect + text#n2-label)",
-          "actual": "g#n2 created",
-          "reason": "Generic host feedback uses the SVG type g; box template and attribute effects are separately asserted."
-        },
-        {
-          "command": "move n2 0 100",
-          "expected": "box#n2 moved by (0,100)",
-          "actual": "g#n2 moved by (0,100)",
-          "reason": "Generic host feedback uses the SVG type g; box template and attribute effects are separately asserted."
-        },
         {
           "command": "undo",
           "expected": "box#n2 moved back by (0,-100)",
           "actual": "undone",
           "reason": "Existing final-compatible undo feedback is \"undone\"; restored state is separately asserted."
-        },
-        {
-          "command": "set n2 fill #f5a623",
-          "expected": "box#n2 fill propagated to n2-rect",
-          "actual": "g#n2 updated: fill=\"#f5a623\"",
-          "reason": "Generic host feedback uses the SVG type g; box template and attribute effects are separately asserted."
-        },
-        {
-          "command": "set n2 label \"处理数据 v2\"",
-          "expected": "box#n2 label updated: \"处理数据 v2\"",
-          "actual": "g#n2 updated: label=\"处理数据 v2\"",
-          "reason": "Generic host feedback uses the SVG type g; box template and attribute effects are separately asserted."
         },
         {
           "command": "undo",
