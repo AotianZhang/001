@@ -1,0 +1,211 @@
+{
+  "source": "doc/reference/phase_cli_1.md",
+  "sourceSha256Lf": "d8bbf9409a9596035f13ae809888c64e813ea76966b649911536da44eabc7f76",
+  "extraction": "§6 and both §6.1 sessions, commands and expected outputs copied from source fences; prompts, shell banner, comments and blank separator lines excluded.",
+  "cases": [
+    {
+      "id": "basic",
+      "section": "§6",
+      "input": "doc/transcript/official-basic.txt",
+      "expected": "doc/transcript/official-basic.expected.txt",
+      "steps": [
+        {
+          "command": "init 800 600",
+          "expected": "canvas 800x600 created"
+        },
+        {
+          "command": "create rect bg 0 0 800 600 #ffffff",
+          "expected": "rect#bg created"
+        },
+        {
+          "command": "create text title 20 40 \"My Diagram\"",
+          "expected": "text#title created"
+        },
+        {
+          "command": "create circle c1 100 100 20 red",
+          "expected": "circle#c1 created"
+        },
+        {
+          "command": "create rect box 200 80 60 60 #3366ff",
+          "expected": "rect#box created"
+        },
+        {
+          "command": "group markers c1 box",
+          "expected": "g#markers created with 2 children"
+        },
+        {
+          "command": "tree",
+          "expected": "svg (800x600)\n├── rect#bg        x=0 y=0 w=800 h=600 fill=#ffffff\n├── text#title     (20,40) \"My Diagram\"\n└── g#markers\n    ├── circle#c1  cx=100 cy=100 r=20 fill=red\n    └── rect#box   x=200 y=80 w=60 h=60 fill=#3366ff"
+        },
+        {
+          "command": "move c1 30 0",
+          "expected": "circle#c1 moved to (130,100)"
+        },
+        {
+          "command": "undo",
+          "expected": "circle#c1 moved back to (100,100)"
+        },
+        {
+          "command": "redo",
+          "expected": "circle#c1 moved to (130,100)"
+        },
+        {
+          "command": "set title text \"My Diagram v2\"",
+          "expected": "text#title updated: text=\"My Diagram v2\""
+        },
+        {
+          "command": "undo",
+          "expected": "text#title updated: text=\"My Diagram\""
+        },
+        {
+          "command": "group bad c1 markers",
+          "expected": "error: cannot group a container into its own descendant: markers"
+        },
+        {
+          "command": "delete box",
+          "expected": "rect#box deleted"
+        },
+        {
+          "command": "undo",
+          "expected": "rect#box restored into g#markers"
+        },
+        {
+          "command": "save demo.svg",
+          "expected": "saved to demo.svg (5 elements)"
+        },
+        {
+          "command": "undo",
+          "expected": "error: undo not allowed after io command"
+        },
+        {
+          "command": "read other.svg",
+          "expected": "warning: assigned id rect1 to unnamed <rect>\nread other.svg (7 elements)"
+        },
+        {
+          "command": "tree",
+          "expected": "svg (400x300)\n├── rect#rect1     x=0 y=0 w=400 h=300 fill=#ffffff\n├── text#t1        (10,290) \"imported\"\n├── circle#c1      cx=50 cy=50 r=10\n├── g#g1\n│   ├── rect#r2    x=0 y=0 w=10 h=10\n│   └── circle#c2  cx=5 cy=5 r=2\n└── ellipse#e1     cx=1 cy=2 rx=3 ry=4"
+        }
+      ]
+    },
+    {
+      "id": "flowchart-a",
+      "section": "§6.1 version A",
+      "input": "doc/transcript/official-flowchart-a.txt",
+      "expected": "doc/transcript/official-flowchart-a.expected.txt",
+      "steps": [
+        {
+          "command": "init 800 600",
+          "expected": "canvas 800x600 created"
+        },
+        {
+          "command": "create g flowchart",
+          "expected": "g#flowchart created"
+        },
+        {
+          "command": "create g node1 in flowchart",
+          "expected": "g#node1 created in g#flowchart"
+        },
+        {
+          "command": "create rect start 120 100 160 60 #4a90d9 in node1",
+          "expected": "rect#start created in g#node1"
+        },
+        {
+          "command": "create text start-label 155 135 \"开始\" in node1",
+          "expected": "text#start-label created in g#node1"
+        },
+        {
+          "command": "create g node2 in flowchart",
+          "expected": "g#node2 created in g#flowchart"
+        },
+        {
+          "command": "create rect process 520 100 160 60 #f5a623 in node2",
+          "expected": "rect#process created in g#node2"
+        },
+        {
+          "command": "create text process-label 545 135 \"处理数据\" in node2",
+          "expected": "text#process-label created in g#node2"
+        },
+        {
+          "command": "create line arrow1 280 130 520 130 black in flowchart",
+          "expected": "line#arrow1 created in g#flowchart"
+        },
+        {
+          "command": "tree",
+          "expected": "svg (800x600)\n└── g#flowchart\n    ├── g#node1\n    │   ├── rect#start       x=120 y=100 w=160 h=60 fill=#4a90d9\n    │   └── text#start-label (155,135) \"开始\"\n    ├── g#node2\n    │   ├── rect#process     x=520 y=100 w=160 h=60 fill=#f5a623\n    │   └── text#process-label (545,135) \"处理数据\"\n    └── line#arrow1          (280,130) -> (520,130)"
+        },
+        {
+          "command": "move node2 0 100",
+          "expected": "g#node2 moved by (0,100)"
+        },
+        {
+          "command": "undo",
+          "expected": "g#node2 moved back by (0,-100)"
+        },
+        {
+          "command": "set process-label text \"处理数据 v2\"",
+          "expected": "text#process-label updated: text=\"处理数据 v2\""
+        },
+        {
+          "command": "save flowchart.svg",
+          "expected": "saved to flowchart.svg (8 elements)"
+        }
+      ]
+    },
+    {
+      "id": "box-b",
+      "section": "§6.1 version B",
+      "input": "doc/transcript/official-box-b.txt",
+      "expected": "doc/transcript/official-box-b.expected.txt",
+      "steps": [
+        {
+          "command": "init 800 600",
+          "expected": "canvas 800x600 created"
+        },
+        {
+          "command": "create box n1 120 100 160 60 \"开始\"",
+          "expected": "box#n1 created (g#n1 + rect#n1-rect + text#n1-label)"
+        },
+        {
+          "command": "create box n2 520 100 160 60 \"处理数据\"",
+          "expected": "box#n2 created (g#n2 + rect#n2-rect + text#n2-label)"
+        },
+        {
+          "command": "create line arrow1 280 130 520 130 black",
+          "expected": "line#arrow1 created"
+        },
+        {
+          "command": "group flowchart n1 n2 arrow1",
+          "expected": "g#flowchart created with 3 children"
+        },
+        {
+          "command": "move n2 0 100",
+          "expected": "box#n2 moved by (0,100)"
+        },
+        {
+          "command": "undo",
+          "expected": "box#n2 moved back by (0,-100)"
+        },
+        {
+          "command": "set n2 fill #f5a623",
+          "expected": "box#n2 fill propagated to n2-rect"
+        },
+        {
+          "command": "set n2 label \"处理数据 v2\"",
+          "expected": "box#n2 label updated: \"处理数据 v2\""
+        },
+        {
+          "command": "undo",
+          "expected": "box#n2 label restored: \"处理数据\""
+        },
+        {
+          "command": "tree",
+          "expected": "svg (800x600)\n└── g#flowchart\n    ├── g#n1 (box)\n    │   ├── rect#n1-rect  x=120 y=100 w=160 h=60 fill=#4a90d9\n    │   └── text#n1-label (140,135) \"开始\"\n    ├── g#n2 (box)\n    │   ├── rect#n2-rect  x=520 y=100 w=160 h=60 fill=#f5a623\n    │   └── text#n2-label (540,135) \"处理数据\"\n    └── line#arrow1       (280,130) -> (520,130)"
+        },
+        {
+          "command": "save flowchart-box.svg",
+          "expected": "saved to flowchart-box.svg (8 elements)"
+        }
+      ]
+    }
+  ]
+}

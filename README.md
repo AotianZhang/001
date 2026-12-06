@@ -25,7 +25,7 @@ npm run typecheck
 
 Installable packages are in artifacts/. No API key is needed for CLI or VSCode tests.
 
-The two real UI screenshots are in [doc/images](doc/images/README.md), including an actual Outline click that navigates to source line 3. The packed DSH plugin also passes real Cordis/ToolsService registration, execution and unload/reload checks. The original Phase 1 assignment transcripts remain unavailable; the supplemental sessions are not claimed as official full coverage.
+The two real UI screenshots are in [doc/images](doc/images/README.md), including an actual Outline click that navigates to source line 3. The packed DSH plugin also passes real Cordis/ToolsService registration, execution and unload/reload checks. The supplied Phase 1 assignment is now archived, and all 45 official session commands are replayed with state assertions and byte-identical code/config outputs. [Official session acceptance](doc/evidence/official-sessions.md) lists the remaining feedback/alignment differences; literal sample output is not claimed to match exactly.
 
 ## Phase 1 historical notes
 

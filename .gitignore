@@ -1,6 +1,8 @@
 node_modules/
 *.log
 *.svg
+!doc/transcript/fixtures/**/*.svg
+!doc/evidence/official-*.svg
 !vscode-extension/examples/**/*.svg
 dist/
 *.vsix

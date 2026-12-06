@@ -6,7 +6,7 @@
 
 - 阶段五已经由 6cfdec9 与 d73364d 提交并推送。
 - 剩余源码及扩展安装包由 eb9a1ae 提交；附真实 VSCode 宿主测试、dsh 工具测试、构建及打包脚本。
-- docs/metrics 由 scripts/generate-metrics.ts 从 final 与 eb9a1ae 的 Git 对象生成，包含文件职责、分组行数、圈复杂度口径与增量。最终标签若只添加证据/文档，源码指纹不变。
+- docs/metrics 由 scripts/generate-metrics.ts 从 final 与最终生产源码的 Git 对象生成，包含文件职责、分组行数、圈复杂度口径与增量。取得原文并修正 box 初始颜色后重新生成；只添加证据/文档的后续提交不改变生产源码指纹。
 - doc/evidence/final-validation.json 记录实际运行时间、Node 版本、每条验证命令退出码、源码指纹与安装包哈希。
 - 架构对比为 doc/architecture/phase1.puml 与 phase2.puml，6 条 ADR、最终报告及 VSCode 机制分析均已交付。
 - VSIX 与 DSH tgz 位于 artifacts，随仓库提交。没有要求发布到第三方市场，因此只交付可安装包及源码。
@@ -23,9 +23,9 @@ npm run verify 已实际运行：15 组测试通过；CLI/扩展的类型检查�
 
 DSH 交付 tgz 已在真实 Cordis Context、ToolsService、SystemPrompt 下通过加载、依赖等待、schema 注册、执行与渲染、只读检查、卸载自动撤销注册及重载。`npm run test:dsh:runtime` 与 `doc/evidence/dsh-runtime-tests.json` 可复现并核对安装包哈希。完整 Web/模型会话与市场发布未执行；后者在作业中属于建议项。
 
-唯一待提供的必需外部材料为 `phase_cli_1.md` 的官方会话；已有补充会话和 36 条回归明确标注其范围。取得原文后需补做 §6/§6.1 全文双装配回放，不能将当前补充会话称为该条目全覆盖。
+原文已由用户提供并存档，新增 §6 基础、§6.1 版本 A 和版本 B 的全部 45 条命令回放；状态检查和 A/B 的 stdout/SVG 字节比较通过。基础及版本 A 的 execute 结果和保存 SVG 也与 final 一致。17 处样例反馈/排版差异继续明确披露，见 official-sessions.md/json，不冒称字面输出完全相同。
 
-最后验收证据与重新打包的安装包通过普通提交交付，`p2` 指向包含这些材料的最终快照；CLI 生产 TypeScript 未变，原 Git 指标源码指纹继续适用。
+最后验收证据、安装包与官方会话颜色修正通过普通提交交付，`p2` 指向包含这些材料的最终快照；只有 box 插件的生产源码发生一处颜色字面量变更，内核/加载器/渲染器与冻结的 final 基线均未修改。
 
 ## 复现
 

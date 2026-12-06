@@ -10,8 +10,8 @@
     {
       "session": "box",
       "input": "box-assembly.txt",
-      "bytes": 2547,
-      "sha256": "ebc3e41cdfed7145632193d393d1c3d1a0ab1e91a964d5f471d0babc7e81bd14",
+      "bytes": 2555,
+      "sha256": "dcb6032ac9ccbaf3518703617f80aa7ab88c23c20ab11be4e804337b1456757e",
       "identical": true
     },
     {

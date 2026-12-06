@@ -1,0 +1,164 @@
+{
+  "executedAt": "2026-12-06T08:58:59.938Z",
+  "sourceCommit": null,
+  "sourceBaseCommit": "73047959fd617a1065ac1d824dff605d78222d39",
+  "uncommittedProductionSources": true,
+  "assignment": {
+    "path": "doc/reference/phase_cli_1.md",
+    "sourceSha256Lf": "d8bbf9409a9596035f13ae809888c64e813ea76966b649911536da44eabc7f76"
+  },
+  "sessions": [
+    {
+      "id": "basic",
+      "section": "§6",
+      "commands": 19,
+      "codeConfigByteIdentical": true,
+      "savedSvgByteIdentical": true,
+      "identicalWorkingDirectoryAndInitialFiles": true,
+      "finalExecuteByteIdentical": true,
+      "semanticAssertions": "passed",
+      "literalOfficialOutputIdentical": false,
+      "outputBytes": 976,
+      "outputSha256": "a18b35da400e209e267d336efcc81293023b81246d42afca12183f0743e4b22e",
+      "savedSvgSha256": "7ce8f300aae3599973f3650febaabdc48901160c9b1d5734522c45dfab7868be",
+      "presentationDifferences": [
+        {
+          "command": "tree",
+          "expected": "svg (800x600)\n├── rect#bg        x=0 y=0 w=800 h=600 fill=#ffffff\n├── text#title     (20,40) \"My Diagram\"\n└── g#markers\n    ├── circle#c1  cx=100 cy=100 r=20 fill=red\n    └── rect#box   x=200 y=80 w=60 h=60 fill=#3366ff",
+          "actual": "svg (800x600)\n├── rect#bg  x=0 y=0 w=800 h=600 fill=#ffffff\n├── text#title  (20,40) \"My Diagram\"\n└── g#markers\n    ├── circle#c1  cx=100 cy=100 r=20 fill=red\n    └── rect#box  x=200 y=80 w=60 h=60 fill=#3366ff",
+          "reason": "Name-column padding differs; line#arrow1 also displays its explicit black stroke omitted by the example. Branch prefixes and all displayed values match; stroke is separately asserted."
+        },
+        {
+          "command": "move c1 30 0",
+          "expected": "circle#c1 moved to (130,100)",
+          "actual": "circle#c1 moved by (30,0)",
+          "reason": "Existing final-compatible move feedback reports displacement; the expected absolute position is separately asserted."
+        },
+        {
+          "command": "undo",
+          "expected": "circle#c1 moved back to (100,100)",
+          "actual": "undone",
+          "reason": "Existing final-compatible undo feedback is \"undone\"; restored state is separately asserted."
+        },
+        {
+          "command": "redo",
+          "expected": "circle#c1 moved to (130,100)",
+          "actual": "redone",
+          "reason": "Existing final-compatible redo feedback is \"redone\"; restored state is separately asserted."
+        },
+        {
+          "command": "undo",
+          "expected": "text#title updated: text=\"My Diagram\"",
+          "actual": "undone",
+          "reason": "Existing final-compatible undo feedback is \"undone\"; restored state is separately asserted."
+        },
+        {
+          "command": "undo",
+          "expected": "rect#box restored into g#markers",
+          "actual": "undone",
+          "reason": "Existing final-compatible undo feedback is \"undone\"; restored state is separately asserted."
+        },
+        {
+          "command": "tree",
+          "expected": "svg (400x300)\n├── rect#rect1     x=0 y=0 w=400 h=300 fill=#ffffff\n├── text#t1        (10,290) \"imported\"\n├── circle#c1      cx=50 cy=50 r=10\n├── g#g1\n│   ├── rect#r2    x=0 y=0 w=10 h=10\n│   └── circle#c2  cx=5 cy=5 r=2\n└── ellipse#e1     cx=1 cy=2 rx=3 ry=4",
+          "actual": "svg (400x300)\n├── rect#rect1  x=0 y=0 w=400 h=300 fill=#ffffff\n├── text#t1  (10,290) \"imported\"\n├── circle#c1  cx=50 cy=50 r=10\n├── g#g1\n│   ├── rect#r2  x=0 y=0 w=10 h=10\n│   └── circle#c2  cx=5 cy=5 r=2\n└── ellipse#e1  cx=1 cy=2 rx=3 ry=4",
+          "reason": "Name-column padding differs; line#arrow1 also displays its explicit black stroke omitted by the example. Branch prefixes and all displayed values match; stroke is separately asserted."
+        }
+      ]
+    },
+    {
+      "id": "flowchart-a",
+      "section": "§6.1 version A",
+      "commands": 14,
+      "codeConfigByteIdentical": true,
+      "savedSvgByteIdentical": true,
+      "identicalWorkingDirectoryAndInitialFiles": true,
+      "finalExecuteByteIdentical": true,
+      "semanticAssertions": "passed",
+      "literalOfficialOutputIdentical": false,
+      "outputBytes": 798,
+      "outputSha256": "4437051cd87f9cff96430fbe27328b5495813ddbc5a17b121155dd3114bbd365",
+      "savedSvgSha256": "8bc34757cc066d93b5a897df84e077134cf0db7e47b113b90e6b15ecf10c4cd8",
+      "presentationDifferences": [
+        {
+          "command": "tree",
+          "expected": "svg (800x600)\n└── g#flowchart\n    ├── g#node1\n    │   ├── rect#start       x=120 y=100 w=160 h=60 fill=#4a90d9\n    │   └── text#start-label (155,135) \"开始\"\n    ├── g#node2\n    │   ├── rect#process     x=520 y=100 w=160 h=60 fill=#f5a623\n    │   └── text#process-label (545,135) \"处理数据\"\n    └── line#arrow1          (280,130) -> (520,130)",
+          "actual": "svg (800x600)\n└── g#flowchart\n    ├── g#node1\n    │   ├── rect#start  x=120 y=100 w=160 h=60 fill=#4a90d9\n    │   └── text#start-label  (155,135) \"开始\"\n    ├── g#node2\n    │   ├── rect#process  x=520 y=100 w=160 h=60 fill=#f5a623\n    │   └── text#process-label  (545,135) \"处理数据\"\n    └── line#arrow1  (280,130) -> (520,130) stroke=black",
+          "reason": "Name-column padding differs; line#arrow1 also displays its explicit black stroke omitted by the example. Branch prefixes and all displayed values match; stroke is separately asserted."
+        },
+        {
+          "command": "undo",
+          "expected": "g#node2 moved back by (0,-100)",
+          "actual": "undone",
+          "reason": "Existing final-compatible undo feedback is \"undone\"; restored state is separately asserted."
+        }
+      ]
+    },
+    {
+      "id": "box-b",
+      "section": "§6.1 version B",
+      "commands": 12,
+      "codeConfigByteIdentical": true,
+      "savedSvgByteIdentical": true,
+      "identicalWorkingDirectoryAndInitialFiles": true,
+      "finalExecuteByteIdentical": null,
+      "semanticAssertions": "passed",
+      "literalOfficialOutputIdentical": false,
+      "outputBytes": 651,
+      "outputSha256": "ea2f9e56eea65b4c26529493cd44050cb2d53e6c2924a726d79c4b62864112b9",
+      "savedSvgSha256": "d93358c5193efffd7fd5b0336d4591e96ea477cc9d8d4da641a1b1d4f6e549bb",
+      "presentationDifferences": [
+        {
+          "command": "create box n1 120 100 160 60 \"开始\"",
+          "expected": "box#n1 created (g#n1 + rect#n1-rect + text#n1-label)",
+          "actual": "g#n1 created",
+          "reason": "Generic host feedback uses the SVG type g; box template and attribute effects are separately asserted."
+        },
+        {
+          "command": "create box n2 520 100 160 60 \"处理数据\"",
+          "expected": "box#n2 created (g#n2 + rect#n2-rect + text#n2-label)",
+          "actual": "g#n2 created",
+          "reason": "Generic host feedback uses the SVG type g; box template and attribute effects are separately asserted."
+        },
+        {
+          "command": "move n2 0 100",
+          "expected": "box#n2 moved by (0,100)",
+          "actual": "g#n2 moved by (0,100)",
+          "reason": "Generic host feedback uses the SVG type g; box template and attribute effects are separately asserted."
+        },
+        {
+          "command": "undo",
+          "expected": "box#n2 moved back by (0,-100)",
+          "actual": "undone",
+          "reason": "Existing final-compatible undo feedback is \"undone\"; restored state is separately asserted."
+        },
+        {
+          "command": "set n2 fill #f5a623",
+          "expected": "box#n2 fill propagated to n2-rect",
+          "actual": "g#n2 updated: fill=\"#f5a623\"",
+          "reason": "Generic host feedback uses the SVG type g; box template and attribute effects are separately asserted."
+        },
+        {
+          "command": "set n2 label \"处理数据 v2\"",
+          "expected": "box#n2 label updated: \"处理数据 v2\"",
+          "actual": "g#n2 updated: label=\"处理数据 v2\"",
+          "reason": "Generic host feedback uses the SVG type g; box template and attribute effects are separately asserted."
+        },
+        {
+          "command": "undo",
+          "expected": "box#n2 label restored: \"处理数据\"",
+          "actual": "undone",
+          "reason": "Existing final-compatible undo feedback is \"undone\"; restored state is separately asserted."
+        },
+        {
+          "command": "tree",
+          "expected": "svg (800x600)\n└── g#flowchart\n    ├── g#n1 (box)\n    │   ├── rect#n1-rect  x=120 y=100 w=160 h=60 fill=#4a90d9\n    │   └── text#n1-label (140,135) \"开始\"\n    ├── g#n2 (box)\n    │   ├── rect#n2-rect  x=520 y=100 w=160 h=60 fill=#f5a623\n    │   └── text#n2-label (540,135) \"处理数据\"\n    └── line#arrow1       (280,130) -> (520,130)",
+          "actual": "svg (800x600)\n└── g#flowchart\n    ├── g#n1 (box)\n    │   ├── rect#n1-rect  x=120 y=100 w=160 h=60 fill=#4a90d9\n    │   └── text#n1-label  (140,135) \"开始\"\n    ├── g#n2 (box)\n    │   ├── rect#n2-rect  x=520 y=100 w=160 h=60 fill=#f5a623\n    │   └── text#n2-label  (540,135) \"处理数据\"\n    └── line#arrow1  (280,130) -> (520,130) stroke=black",
+          "reason": "Name-column padding differs; line#arrow1 also displays its explicit black stroke omitted by the example. Branch prefixes and all displayed values match; stroke is separately asserted."
+        }
+      ]
+    }
+  ],
+  "result": "passed-with-presentation-differences",
+  "scope": "All official commands replayed. A/B outputs and saved SVGs are byte-identical; basic and version A match final. Domain checkpoints and normalized trees match the assignment. Literal feedback and alignment differences remain explicitly listed."
+}

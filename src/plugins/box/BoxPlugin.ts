@@ -15,7 +15,7 @@ export class BoxProvider implements ShapeProvider {
     if (args.length !== 5) throw new Error('invalid parameters for box');
     const [x, y, width, height] = ['x', 'y', 'width', 'height'].map((name, index) => numberValue(name, args[index]));
     return new BoxShape(id, [
-      new RectShape(`${id}-rect`, x, y, width, height, { fill: 'white', stroke: 'black' }),
+      new RectShape(`${id}-rect`, x, y, width, height, { fill: '#4a90d9', stroke: 'black' }),
       new TextShape(`${id}-label`, x + 20, y + height / 2 + 5, args[4])
     ]);
   }

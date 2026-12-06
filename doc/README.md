@@ -1,6 +1,6 @@
 # 架构方案
 
-最终验收入口：[完成与验收清单](evidence/acceptance-checklist.md)、[VSCode 真实截图](images/README.md)、[最终报告](final-report.md)。运行 `npm run verify` 检查 CLI、真实 VSCode Extension Host、交付 DSH 包的真实注册生命周期及截图哈希；唯一尚缺的必需外部材料为 Phase 1 官方会话原文。
+最终验收入口：[完成与验收清单](evidence/acceptance-checklist.md)、[VSCode 真实截图](images/README.md)、[官方会话回放](evidence/official-sessions.md)、[最终报告](final-report.md)。运行 `npm run verify` 检查 CLI、真实 VSCode Extension Host、DSH 注册生命周期、截图哈希及 45 条原文命令。原文已取得并存档；17 处反馈/排版差异逐项披露，不冒称与题目逐字一致。
 
 ## Phase 2 扩展框架（阶段一）
 
@@ -85,7 +85,7 @@ npm run test:compatibility
 
 `stats.test.ts` 覆盖空文档、空容器、嵌套与 box 型容器、首次出现顺序、非法参数及非修改行为；`dir.test.ts` 用测试替身验证排序、隐藏项、空目录、读取失败、特殊项及重复输出稳定性，再用临时目录与真实适配器验证。两套插件测试分别运行，不需要其他插件。`command-plugins.test.ts` 验证注册、help、单独启停、CLI 子进程、未初始化 dir、read/save 后工作目录与撤销限制、成功/失败查询后的 undo/redo。
 
-`compatibility.test.ts` 以 Phase 1 的 `final` tag 为基线，从 Git 历史提取原始代码，用 36 条固定命令比较全部输出（含 help、六种图形、分组、读写、撤销、异常）。这不等于已跑完缺失的 `phase_cli_1.md` 全部指定会话。
+`compatibility.test.ts` 以 Phase 1 的 `final` tag 为基线，从 Git 历史提取原始代码，用 36 条固定命令比较全部输出（含 help、六种图形、分组、读写、撤销、异常）。另由 `npm run test:official` 验证现已取得的原文 §6/§6.1 共 45 条命令，覆盖语义状态、双装配 stdout/SVG 逐字节一致，并记录与题目文字的差异。
 
 ## box 与属性事务（阶段三）
 
@@ -174,7 +174,7 @@ npm run demo:assembly
 
 新增 import-meta-resolve 运行依赖用于按配置目录执行标准 ESM 包解析；npm install 已生成锁文件。没有新增系统环境要求。
 
-三组固定会话（基础、box、新增命令）都在相同临时目录、初始文件、插件集合/顺序/options 下通过 CLI 子进程运行，结果逐字节一致。dir 的日志写入工作目录之外；记录位于 doc/evidence/assembly-parity.json，成对输出为 assembly-*-code.txt 与 assembly-*-config.txt。Phase 1 官方原始文档未提供，当前会话不冒称原文 §6/§6.1 全覆盖。
+三组补充会话（基础、box、新增命令）都在相同临时目录、初始文件、插件集合/顺序/options 下通过 CLI 子进程运行，结果逐字节一致。dir 的日志写入工作目录之外；记录位于 doc/evidence/assembly-parity.json，成对输出为 assembly-*-code.txt 与 assembly-*-config.txt。官方原文的三组会话另存为 official-* 输入、预期与回执，不以补充会话替代。
 
 详细契约见 [激活事务 ADR](adr/005-plugin-activation.md)、[模块解析 ADR](adr/006-plugin-module-resolution.md) 和 [阶段五报告](stage-five-report.md)。
 

@@ -7,7 +7,7 @@
 ## 决定
 
 - BoxShape 继承公开的 GroupShape，SVG 类型保持 g，kind 为 box；默认树沿用 g#id (box) 摘要。阶段四再将类型标签移入独立装饰器。
-- 创建语法是 create box <id> <x> <y> <width> <height> "<label>" [in <container>]。参数校验归 BoxProvider。矩形默认白色填充、黑色描边；文字位于 (x+20, y+height/2+5)，文本内容为 label。
+- 创建语法是 create box <id> <x> <y> <width> <height> "<label>" [in <container>]。参数校验归 BoxProvider。取得官方 Phase 1 原文后，矩形默认填充由 white 修正为示例指定的 #4a90d9，保留黑色描边；文字位于 (x+20, y+height/2+5)，文本内容为 label。
 - 必需 ID 固定为 <id>-rect 和 <id>-label。DocumentModel.register 先遍历完整新增子树检查所有 ID，再一次性写入索引；内部重复与现有 ID 冲突均不留下部分索引。
 - 必需部件不能从 box 中移除。BoxShape.removeChild 拒绝该操作，使 delete、addto、group 通过同一公开容器方法自动受到保护。front/back 对必需部件也因移除重插而被拒绝。内核无需识别 box。
 - 允许整体移动、缩放、删除 box，允许加入其他图形或嵌套 box；普通附加子节点可以移除。子部件直接修改坐标、颜色或文本不会破坏本阶段的结构不变量，因此允许。

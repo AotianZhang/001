@@ -6,8 +6,10 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 if (!process.env.npm_execpath) throw new Error('Run this script through npm run verify');
+// A receipt must identify the production sources that were actually executed.
+execFileSync('git', ['diff', '--quiet', 'HEAD', '--', 'src', 'vscode-extension/src', 'dsh-plugin/src'], { cwd: root });
 const commands = ['test', 'typecheck', 'typecheck:vscode', 'build:dsh', 'test:dsh:runtime', 'test:vscode',
-  'test:compatibility', 'check:assembly-branches', 'check:tree-boundary'];
+  'test:compatibility', 'test:official', 'check:assembly-branches', 'check:tree-boundary'];
 const checks = [];
 for (const name of commands) {
   console.log(`Running ${name}...`);
@@ -30,6 +32,10 @@ for (const screenshot of ui.screenshots) {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), screenshot.sha256);
 }
 checks.push({ command: 'verify recorded native UI evidence and screenshot hashes', exitCode: 0 });
+const official = JSON.parse(readFileSync(new URL('../doc/evidence/official-sessions.json', import.meta.url), 'utf8'));
+assert.deepEqual(official.sessions.map(item => [item.id, item.commands]), [['basic', 19], ['flowchart-a', 14], ['box-b', 12]]);
+assert.ok(official.sessions.every(item => item.codeConfigByteIdentical && item.savedSvgByteIdentical && item.semanticAssertions === 'passed'));
+const presentationDifferenceCount = official.sessions.reduce((total, item) => total + item.presentationDifferences.length, 0);
 const sourcePaths = git('ls-tree', '-r', '--name-only', 'HEAD', '--', 'src', 'vscode-extension/src', 'dsh-plugin/src')
   .split('\n').filter(path => path.endsWith('.ts')).sort();
 const sourceFingerprint = createHash('sha256').update(sourcePaths.map(path => path + ':' + git('rev-parse', `HEAD:${path}`)).join('\n')).digest('hex');
@@ -41,7 +47,10 @@ writeFileSync(new URL('../doc/evidence/final-validation.json', import.meta.url),
   node: process.version, checks, artifacts,
   uiEvidence: 'doc/evidence/vscode-ui-acceptance.json',
   dshRuntimeEvidence: 'doc/evidence/dsh-runtime-tests.json',
-  remainingAcceptanceGaps: ['The original phase_cli_1.md official sessions were not available; supplemental sessions are explicitly labeled.'],
+  officialSessionEvidence: 'doc/evidence/official-sessions.json',
+  remainingAcceptanceGaps: presentationDifferenceCount ? [
+    `Literal assignment feedback/alignment differs in ${presentationDifferenceCount} command results; semantic states and mandatory errors passed. Full differences are listed in the official session receipt.`,
+  ] : [],
   optionalNotExecuted: ['Full DSH Web/model conversation and marketplace publication; real Cordis/ToolsService lifecycle was tested.'],
 }, null, 2) + '\n');
 console.log('Validation receipt saved to doc/evidence/final-validation.json');

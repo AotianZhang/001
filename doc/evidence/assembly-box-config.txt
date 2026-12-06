@@ -32,7 +32,7 @@ svg (800x600) *
     │   ├── rect#n1-rect  x=120 y=100 w=160 h=60 fill=#f5a623 *
     │   ├── text#n1-label  (140,135) "处理数据 v2" *
     │   └── g#n2 (box) *
-    │       ├── rect#n2-rect  x=300 y=100 w=160 h=60 fill=white *
+    │       ├── rect#n2-rect  x=300 y=100 w=160 h=60 fill=#4a90d9 *
     │       └── text#n2-label  (320,135) "in" *
     └── line#arrow  (280,130) -> (520,130) stroke=black *
 undone
@@ -42,7 +42,7 @@ svg (800x600) *
     │   ├── rect#n1-rect  x=120 y=100 w=160 h=60 fill=#f5a623 *
     │   ├── text#n1-label  (140,135) "开始" *
     │   └── g#n2 (box) *
-    │       ├── rect#n2-rect  x=300 y=100 w=160 h=60 fill=white *
+    │       ├── rect#n2-rect  x=300 y=100 w=160 h=60 fill=#4a90d9 *
     │       └── text#n2-label  (320,135) "in" *
     └── line#arrow  (280,130) -> (520,130) stroke=black *
 redone
@@ -57,7 +57,7 @@ svg (800x600)
     │   ├── rect#n1-rect  x=140 y=110 w=160 h=60 fill=#f5a623
     │   ├── text#n1-label  (160,145) "处理数据 v2"
     │   └── g#n2 (box)
-    │       ├── rect#n2-rect  x=320 y=110 w=160 h=60 fill=white
+    │       ├── rect#n2-rect  x=320 y=110 w=160 h=60 fill=#4a90d9
     │       └── text#n2-label  (340,145) "in"
     └── line#arrow  (280,130) -> (520,130) stroke=black
 read generated.svg (8 elements)
@@ -67,7 +67,7 @@ svg (800x600)
     │   ├── rect#n1-rect  x=140 y=110 w=160 h=60 fill=#f5a623
     │   ├── text#n1-label  (160,145) "处理数据 v2"
     │   └── g#n2 (box)
-    │       ├── rect#n2-rect  x=320 y=110 w=160 h=60 fill=white
+    │       ├── rect#n2-rect  x=320 y=110 w=160 h=60 fill=#4a90d9
     │       └── text#n2-label  (340,145) "in"
     └── line#arrow  (280,130) -> (520,130) stroke=black
 rect: 2  text: 2  line: 1  (total 5, containers 3)

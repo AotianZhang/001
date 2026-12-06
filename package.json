@@ -11,6 +11,7 @@
     "test:dir": "node --experimental-transform-types tests/dir.test.ts",
     "typecheck": "tsc --project tsconfig.json",
     "test:compatibility": "node --experimental-transform-types tests/compatibility.test.ts",
+    "test:official": "node --experimental-transform-types scripts/verify-official-sessions.ts --write-evidence",
     "test:tree": "node --experimental-transform-types tests/tree-star.test.ts && node --experimental-transform-types tests/tree-box-type.test.ts && node --experimental-transform-types tests/tree-labels-integration.test.ts",
     "check:tree-boundary": "node --experimental-transform-types scripts/verify-tree-plugin-boundary.ts",
     "demo:tree": "node --experimental-transform-types scripts/replay-tree-demo.ts",

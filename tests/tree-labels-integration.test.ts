@@ -27,7 +27,7 @@ const plainTree = [
   'svg (400x200)',
   '└── g#flow',
   '    └── g#b',
-  '        ├── rect#b-rect  x=10 y=20 w=100 h=40 fill=white',
+  '        ├── rect#b-rect  x=10 y=20 w=100 h=40 fill=#4a90d9',
   '        └── text#b-label  (30,45) "开始"',
 ].join('\n');
 assert.equal(raw.execute('tree'), plainTree);

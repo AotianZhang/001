@@ -24,6 +24,7 @@ const box = provider.create('n1', ['120', '100', '160', '60', '开始']);
 assert.ok(box instanceof BoxShape);
 assert.ok(box.isContainer());
 assert.deepEqual(box.children().map(child => child.id), ['n1-rect', 'n1-label']);
+assert.equal(box.children()[0].getAttr('fill'), '#4a90d9', 'official Phase 1 §4.4/§6.1 box template');
 assert.equal(box.children()[1].summary(), 'text#n1-label  (140,135) "开始"');
 assert.match(box.toSvg(), /data-kind="box"/);
 const handler = new BoxAttributeHandler();

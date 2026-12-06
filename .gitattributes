@@ -1,0 +1,4 @@
+# Preserve the supplied assignment and byte-hashed execution evidence exactly.
+doc/reference/phase_cli_1.md -text whitespace=-blank-at-eof
+doc/evidence/official-*.txt -text
+doc/evidence/official-*.svg -text
