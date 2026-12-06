@@ -16,7 +16,8 @@
     "demo:tree": "node --experimental-transform-types scripts/replay-tree-demo.ts",
     "test:loader": "node --experimental-transform-types tests/plugin-activation.test.ts && node --experimental-transform-types tests/plugin-loader.test.ts",
     "test:assembly": "node --experimental-transform-types tests/assembly-parity.test.ts",
-    "demo:assembly": "node --experimental-transform-types tests/assembly-parity.test.ts --write-evidence"
+    "demo:assembly": "node --experimental-transform-types tests/assembly-parity.test.ts --write-evidence",
+    "check:assembly-branches": "node --experimental-transform-types scripts/verify-assembly-branches.ts"
   },
   "dependencies": {
     "import-meta-resolve": "^4.2.0",

@@ -165,6 +165,8 @@ npm run demo:assembly
 
 详细契约见 [激活事务 ADR](adr/005-plugin-activation.md)、[模块解析 ADR](adr/006-plugin-module-resolution.md) 和 [阶段五报告](stage-five-report.md)。
 
+新插件的两种接入改动边界另有真实分支演示：demo/plugin-code-assembly（只改组合根）和 demo/plugin-config-assembly（只改配置）。两者共用完全相同的 demo-note 源码，均不改内核、加载器或既有插件。运行 npm run check:assembly-branches 从 Git 对象提取并重放验证；doc/evidence/assembly-branches.json 保存结果。
+
 ## 当前模块划分
 
 ```plantuml

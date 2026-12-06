@@ -41,7 +41,14 @@ doc/evidence/assembly-parity.json 保存三组会话字节数和 SHA-256；成�
 
 真实 diff 已验证 box 和树标签接入提交的运行代码只增加插件、修改组合根。阶段二/三/四报告中“未提交”描述是当时状态，本节为当前进度。
 
-本阶段的代码/配置新插件演示分支与核验结果将随收尾记录在 doc/evidence/assembly-branches.json。演示分支不能代替尚缺失的官方 Phase 1 原始会话。
+本阶段加载器提交为 6cfdec9。两个演示分支从同一提交出发，新增同一份 demo-note 插件：
+
+| 方式 | 分支 | 提交 | 除新插件外的唯一改动 |
+|---|---|---|---|
+| A 代码 | demo/plugin-code-assembly | 6ed2221 | src/cli.ts |
+| B 配置 | demo/plugin-config-assembly | a9f5a57 | plugins.config.json |
+
+scripts/verify-assembly-branches.ts 从 Git 对象提取两个版本到临时目录，复用依赖并实际启动各自 CLI，对三组输入比较字节；全部一致。逐一确认内核、加载器、渲染器和既有插件路径存在后，验证这些路径的差异为空。结果在 doc/evidence/assembly-branches.json。这些是实际提交与执行证据，不用时间戳代替源码差异证明。演示分支不能代替尚缺失的官方 Phase 1 原始会话。
 
 ## AI 检查与修正
 

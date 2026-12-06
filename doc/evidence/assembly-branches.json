@@ -1,0 +1,46 @@
+{
+  "base": "6cfdec91c506d11585c0df00c98aedacef5e87e4",
+  "code": {
+    "branch": "demo/plugin-code-assembly",
+    "commit": "6ed222157858c22633fdd5b9930af93d312a5f07"
+  },
+  "config": {
+    "branch": "demo/plugin-config-assembly",
+    "commit": "a9f5a57132bcbc8cfb08f423bad3bbbb029ae21f"
+  },
+  "sourceChanges": {
+    "code": [
+      "M\tsrc/cli.ts",
+      "A\tsrc/plugins/demo-note/DemoNotePlugin.ts",
+      "A\tsrc/plugins/demo-note/package.json"
+    ],
+    "config": [
+      "M\tplugins.config.json",
+      "A\tsrc/plugins/demo-note/DemoNotePlugin.ts",
+      "A\tsrc/plugins/demo-note/package.json"
+    ]
+  },
+  "identicalPluginSources": true,
+  "protectedRuntimeChanges": [],
+  "sessions": [
+    {
+      "transcript": "cli-1.txt",
+      "bytes": 2655,
+      "sha256": "ee75fe91959801f42ecca985ebba2db70974fa9bd8068c0a30bebf53c7e48908",
+      "identical": true
+    },
+    {
+      "transcript": "box-assembly.txt",
+      "bytes": 2659,
+      "sha256": "01ca2f9a946ecc26eef9336c1cfa70faf2b21b7eabe033e67440721cb7d09b09",
+      "identical": true
+    },
+    {
+      "transcript": "command-plugins.txt",
+      "bytes": 956,
+      "sha256": "5ef85db2d310586743d47e7406e1548d24d5b8e2066c349dbbd1642c0352d318",
+      "identical": true
+    }
+  ],
+  "result": "passed"
+}
