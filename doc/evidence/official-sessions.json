@@ -1,8 +1,8 @@
 {
-  "executedAt": "2026-12-06T10:54:45.977Z",
-  "sourceCommit": null,
-  "sourceBaseCommit": "4cd4c624203a2cfd555cc493e3d1f831964596cc",
-  "uncommittedProductionSources": true,
+  "executedAt": "2026-12-06T10:56:13.395Z",
+  "sourceCommit": "fe9d8c6d1c687212850bc97880b81957c36c7277",
+  "sourceBaseCommit": "fe9d8c6d1c687212850bc97880b81957c36c7277",
+  "uncommittedProductionSources": false,
   "assignment": {
     "path": "doc/reference/phase_cli_1.md",
     "sourceSha256Lf": "d8bbf9409a9596035f13ae809888c64e813ea76966b649911536da44eabc7f76"

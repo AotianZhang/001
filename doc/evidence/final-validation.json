@@ -1,7 +1,7 @@
 {
-  "sourceCommit": "fb8d7734c4c0102bfafed3a11d16b373f27e8241",
-  "sourceFingerprint": "b5a510e313546f357ad6a51d2d21a2d04d744e19d7f0ca52764f36c338d154f1",
-  "executedAt": "2026-12-06T09:02:40.642Z",
+  "sourceCommit": "fe9d8c6d1c687212850bc97880b81957c36c7277",
+  "sourceFingerprint": "fcfd83cb09f134ae57395d67f817f8c5e1a236f8b5decd62c9c43cd95002e0a4",
+  "executedAt": "2026-12-06T10:56:21.384Z",
   "node": "v24.22.3",
   "checks": [
     {
@@ -63,7 +63,7 @@
   "dshRuntimeEvidence": "doc/evidence/dsh-runtime-tests.json",
   "officialSessionEvidence": "doc/evidence/official-sessions.json",
   "remainingAcceptanceGaps": [
-    "Literal assignment feedback/alignment differs in 17 command results; semantic states and mandatory errors passed. Full differences are listed in the official session receipt."
+    "Literal assignment feedback/alignment differs in 12 command results; semantic states and mandatory errors passed. Full differences are listed in the official session receipt."
   ],
   "optionalNotExecuted": [
     "Full DSH Web/model conversation and marketplace publication; real Cordis/ToolsService lifecycle was tested."

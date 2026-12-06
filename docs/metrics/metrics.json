@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "fb8d7734c4c0102bfafed3a11d16b373f27e8241",
+  "sourceCommit": "fe9d8c6d1c687212850bc97880b81957c36c7277",
   "method": "TypeScript AST: implemented function base 1 + if/loops/case/catch/ternary/&&/||/?? decisions; physical source lines excluding terminal newline; dependencies/tests/build outputs excluded.",
   "categoryRule": "kernel=domain/io/registry/contracts/rendering/history; assembly=cli/application/assembly; plugins=plugins and Builtin*; VSCode and DSH separately.",
   "baseline": {
@@ -186,7 +186,7 @@
   },
   "target": {
     "ref": "HEAD",
-    "commit": "fb8d7734c4c0102bfafed3a11d16b373f27e8241",
+    "commit": "fe9d8c6d1c687212850bc97880b81957c36c7277",
     "files": [
       {
         "path": "dsh-plugin/src/evidence.ts",
@@ -214,7 +214,7 @@
         "path": "src/application.ts",
         "category": "assembly",
         "responsibility": "Session state and built-in command handling",
-        "blob": "5f13ec5e84f3b4ed91aa6bb640b4a1b428b4b271",
+        "blob": "383bfd156b505abbaff09254d57688f7f9ca59e5",
         "lines": 75,
         "nonblankLines": 71,
         "functions": 33,
@@ -335,23 +335,23 @@
         "path": "src/domain/Shape.ts",
         "category": "kernel",
         "responsibility": "Public shape abstraction",
-        "blob": "05f360b831f97a4520c0fcea53d3c220f1c86278",
-        "lines": 33,
-        "nonblankLines": 33,
-        "functions": 13,
-        "decisions": 12,
-        "cyclomatic": 25
+        "blob": "ece806324a9160b63abef46d49506b0d01f94c52",
+        "lines": 37,
+        "nonblankLines": 37,
+        "functions": 15,
+        "decisions": 13,
+        "cyclomatic": 28
       },
       {
         "path": "src/domain/ShapeFactory.ts",
         "category": "kernel",
         "responsibility": "Shape provider dispatch",
-        "blob": "faa839c9e1e2edb66ba701eddc0b5214538c41b3",
-        "lines": 24,
-        "nonblankLines": 20,
-        "functions": 8,
-        "decisions": 3,
-        "cyclomatic": 11
+        "blob": "6b3685fd7ed01baf079c090fcdee3129be013a27",
+        "lines": 29,
+        "nonblankLines": 24,
+        "functions": 9,
+        "decisions": 4,
+        "cyclomatic": 13
       },
       {
         "path": "src/domain/TextShape.ts",
@@ -368,9 +368,9 @@
         "path": "src/extensions/AttributeDispatcher.ts",
         "category": "kernel",
         "responsibility": "Attribute handler selection and fallback",
-        "blob": "cfcefde308eb56ac13f87d83ae306195b7daa1f8",
-        "lines": 16,
-        "nonblankLines": 15,
+        "blob": "e40502a558a7426a71412a73749efe749b374390",
+        "lines": 20,
+        "nonblankLines": 19,
         "functions": 3,
         "decisions": 6,
         "cyclomatic": 9
@@ -401,9 +401,9 @@
         "path": "src/extensions/Contracts.ts",
         "category": "kernel",
         "responsibility": "Public extension contracts",
-        "blob": "f949bda4224f0855e152274f3a2588d6dbc8271d",
-        "lines": 80,
-        "nonblankLines": 69,
+        "blob": "3b92d827d9514c78587c39a22d349323362174aa",
+        "lines": 82,
+        "nonblankLines": 71,
         "functions": 0,
         "decisions": 0,
         "cyclomatic": 0
@@ -445,23 +445,23 @@
         "path": "src/plugins/box/BoxPlugin.ts",
         "category": "plugins",
         "responsibility": "Independent box extension implementation",
-        "blob": "403beb8c175ea0212922539aabe98885406464a6",
-        "lines": 52,
-        "nonblankLines": 43,
-        "functions": 8,
-        "decisions": 8,
-        "cyclomatic": 16
+        "blob": "0a1426f0371956aa57b5e2c17695d42a28acac7f",
+        "lines": 64,
+        "nonblankLines": 53,
+        "functions": 10,
+        "decisions": 12,
+        "cyclomatic": 22
       },
       {
         "path": "src/plugins/box/BoxShape.ts",
         "category": "plugins",
         "responsibility": "Independent box extension implementation",
-        "blob": "3a83389cd71df68f505262388a325442a1cb2881",
-        "lines": 43,
-        "nonblankLines": 36,
-        "functions": 12,
+        "blob": "5cc76869d5d17c04669b209cd237d18c7392219a",
+        "lines": 45,
+        "nonblankLines": 37,
+        "functions": 13,
         "decisions": 5,
-        "cyclomatic": 17
+        "cyclomatic": 18
       },
       {
         "path": "src/plugins/dir/DirPlugin.ts",
@@ -566,8 +566,8 @@
     "totals": {
       "kernel": {
         "files": 17,
-        "lines": 506,
-        "cyclomatic": 344
+        "lines": 521,
+        "cyclomatic": 349
       },
       "assembly": {
         "files": 3,
@@ -576,8 +576,8 @@
       },
       "plugins": {
         "files": 10,
-        "lines": 360,
-        "cyclomatic": 120
+        "lines": 374,
+        "cyclomatic": 127
       },
       "vscode": {
         "files": 2,
@@ -592,14 +592,14 @@
     },
     "cli": {
       "files": 30,
-      "lines": 1148,
-      "cyclomatic": 672
+      "lines": 1177,
+      "cyclomatic": 684
     },
-    "sourceFingerprint": "b5a510e313546f357ad6a51d2d21a2d04d744e19d7f0ca52764f36c338d154f1"
+    "sourceFingerprint": "fcfd83cb09f134ae57395d67f817f8c5e1a236f8b5decd62c9c43cd95002e0a4"
   },
   "cliDelta": {
     "files": 17,
-    "lines": 925,
-    "cyclomatic": 273
+    "lines": 954,
+    "cyclomatic": 285
   }
 }
